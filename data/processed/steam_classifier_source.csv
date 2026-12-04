@@ -1,0 +1,378 @@
+Price_USD,Discount_Pct,Primary_Genre,All_Tags,HighAttention
+24.99,0,Indie,Strategy;Roguelike;Card Game;Deckbuilding;Co-op;Roguelike Deckbuilder;Card Battler;Turn-Based Combat;Multiplayer;Dungeon Crawler,1
+39.99,0,Action,Extraction Shooter;PvP;Multiplayer;Sci-fi;Shooter;FPS;Futuristic;Action;First-Person;PvE,1
+69.99,0,Action,Survival Horror;Zombies;Horror;Third-Person Shooter;Action;FPS;First-Person;Action-Adventure;Cinematic;Realistic,1
+39.99,0,Action,Zombies;Shooter;Online Co-Op;FPS;PvE;Action;Adventure;Looter Shooter;Action-Adventure;First-Person,1
+39.99,0,Action,Extraction Shooter;Multiplayer;PvE;PvP;Third-Person Shooter;Post-apocalyptic;Shooter;Online Co-Op;Survival;Sci-fi,1
+69.99,0,Adventure,RPG;Creature Collector;JRPG;Exploration;Turn-Based Combat;Cartoony;Adventure;Dragons;Character Customization;Singleplayer,0
+24.99,50,Action,Action;RPG;Adventure;JRPG;Great Soundtrack;Action-Adventure;Emotional;Story Rich;Singleplayer;Fantasy,0
+7.99,0,Casual,Multiplayer;Online Co-Op;Co-op;Sports;Physics;Exploration;Comedy;3D;Action;Adventure,1
+16.26,15,Action,Multiplayer;Action;World War I;Third-Person Shooter;FPS;Shooter;Historical;Simulation;3D;Cinematic,1
+39.99,0,Action,Online Co-Op;PvE;Third-Person Shooter;Multiplayer;Shooter;Action;Co-op;Sci-fi;Extraction Shooter;Capitalism,1
+19.99,75,Sports,Gambling;Sports;Basketball;Simulation;eSports;3D;Multiplayer;Controller;Singleplayer;Character Customization,0
+19.79,56,Action,Open World;Action;Sexual Content;Multiplayer;Crime;Mature;Shooter;Third Person;First-Person;Adventure,1
+35.99,10,Adventure,Early Access;Adventure;RPG;Strategy;Party-Based RPG;Turn-Based Strategy;CRPG;Strategy RPG;3D;Top-Down,0
+29.99,0,Adventure,Turn-Based Tactics;Roguelite;Turn-Based Strategy;Dark Humor;Cats;RPG;Turn-Based Combat;Funny;Cute;2D,1
+31.99,20,RPG,RPG;Violent;JRPG;Party-Based RPG;Fantasy;Anime;Singleplayer;Turn-Based;Class-Based;Character Customization,0
+19.99,0,Action,Simulation;Co-op;Crime;Management;Multiplayer;Open World;First-Person;Crafting;Automation;Base Building,1
+69.99,0,Simulation,Simulation;Sports;3D Fighter;Wrestling;Sandbox;Character Customization;Multiplayer,0
+27.99,20,Indie,City Builder;Colony Sim;Voxel;Automation;Nature;Sandbox;Building;Management;Base Building;Survival,1
+24.99,50,Action,Action RPG;Story Rich;Spectacle fighter;JRPG;Action;Fantasy;Dark Fantasy;Singleplayer;RPG;Cinematic,0
+34.99,30,RPG,Turn-Based Strategy;Turn-Based Tactics;Tactical RPG;Fantasy;Medieval;Story Rich;JRPG;Emotional;Strategy RPG;RPG,0
+12.99,0,Casual,Early Access;Online Co-Op;Funny;Immersive Sim;Aliens;Multiplayer;Simulation;Management;First-Person;America,0
+29.99,40,Action,RPG;Action;Adventure;JRPG;Singleplayer;Open World;Action RPG;Party-Based RPG;Action-Adventure;Story Rich,1
+20.99,70,Simulation,Football (Soccer);Sports;Multiplayer;Simulation;Singleplayer;Controller;Competitive;Local Co-Op;Realistic;Online Co-Op,1
+69.99,0,Action,Multiplayer;FPS;Action;Military;Singleplayer;Shooter;War;Modern;Combat;Realistic,1
+6.99,30,Action,Horror;Online Co-Op;Multiplayer;Comedy;Co-op;Physics;First-Person;3D;Stealth;Survival,1
+27.99,30,Adventure,Base Building;Automation;Open World;Crafting;Multiplayer;Co-op;Building;Resource Management;Sandbox;Exploration,1
+24.99,50,Action,Action;Adventure;Open World;Singleplayer;First-Person;Post-apocalyptic;Action RPG;FPS;Action-Adventure;Survival,0
+39.99,0,Adventure,Horror;Co-op;Adventure;Atmospheric;Multiplayer;Dark;3D;Third Person;Puzzle;Local Co-Op,1
+31.49,30,Action,Adventure;Open World;RPG;Dark Fantasy;First-Person;Third Person;Character Customization;Exploration;Singleplayer;Action RPG,1
+24.99,0,Indie,Story Rich;RPG;Choices Matter;Isometric;Dungeons & Dragons;Interactive Fiction;CRPG;Singleplayer;Hand-drawn;Nonlinear,0
+9.99,0,Action,Psychedelic;Surreal;Atmospheric;Voxel;Sandbox;Open World;3D;Psychological Horror;First-Person;Horror,0
+69.99,0,Action,FPS;Action;Shooter;Multiplayer;Singleplayer;Zombies;Violent;First-Person;Gore;Futuristic,0
+7.99,0,Action,Multiplayer;Co-op;Funny;Online Co-Op;Adventure;Physics;Driving;First-Person;Exploration;Indie,1
+29.99,0,Simulation,Simulation;Farming Sim;Realistic;Multiplayer;3D;First-Person;Economy;Time Management;Building;Immersive Sim,1
+13.99,80,Simulation,Simulation;Sports;Football (American);Competitive;Strategy;Multiplayer,0
+9.99,0,Casual,Casual;Card Game;Comedy;Gambling;Cartoon;Funny;3D;Cartoony;Singleplayer;Conversation,1
+9.99,0,Action,Online Co-Op;Multiplayer;Comedy;Magic;Horror;Physics;Dark Fantasy;Survival Horror;Procedural Generation;First-Person,1
+23.99,20,Action,Open World;Survival;Base Building;Multiplayer;Online Co-Op;Crafting;RPG;Adventure;Exploration;Building,1
+7.99,0,Action,Multiplayer;Online Co-Op;Co-op;Physics;Exploration;Adventure;First-Person;Comedy;Procedural Generation;3D,1
+44.99,25,RPG,RPG;2.5D;Pixel Graphics;1980s;Atmospheric;Fantasy;Emotional;Lore-Rich;Magic;Turn-Based Combat,0
+29.99,0,Action,Open World;Survival;Creature Collector;Multiplayer;Open World Survival Craft;Online Co-Op;Crafting;PvP;Co-op;Indie,1
+7.49,25,Action,Early Access;Online Co-Op;Horror;Funny;Psychological Horror;Survival Horror;PvE;Action;Exploration;First-Person,0
+59.99,0,Action,Warhammer 40K;Action;Co-op;Third-Person Shooter;Multiplayer;PvE;Adventure;Action-Adventure;Third Person;Sci-fi,1
+37.49,25,RPG,RPG;JRPG;Party-Based RPG;Singleplayer;2.5D;Pixel Graphics;Turn-Based;Character Customization;Anime;Strategy,0
+59.99,0,Simulation,Simulation;Dinosaurs;Strategy;Sandbox;City Builder;Sequel;Action;Management;Resource Management;Economy,0
+69.99,0,Action,Hunting;Action;Multiplayer;Online Co-Op;Co-op;Character Customization;Dragons;Open World;Dating Sim;Third Person,1
+24.99,0,Action,Early Access;Physics;Gore;Combat;Medieval;Swordplay;Blood;Realistic;Historical;Simulation,1
+13.49,10,Casual,Early Access;Simulation;Casual;Relaxing;First-Person;Sandbox;Underwater;3D;Realistic;Physics,0
+39.99,0,Action,FPS;Tactical;Realistic;Extraction Shooter;Simulation;Open World;Military;Shooter;Action;Competitive,1
+59.99,0,Action,RPG;Medieval;Open World;Singleplayer;Story Rich;Realistic;First-Person;Adventure;Action;Historical,1
+69.99,0,Simulation,Simulation;Flight;Realistic;VR;Multiplayer;Hobby Sim;Singleplayer;Atmospheric;Sandbox;Exploration,0
+29.99,40,Action,Open World Survival Craft;Survival;Adventure;Open World;RPG;Multiplayer;PvP;Base Building;Exploration;PvE,1
+29.99,0,Action,Survival;Open World;Multiplayer;Co-op;Survival Horror;Base Building;Horror;Crafting;First-Person;Building,1
+29.99,0,Action,Choices Matter;Story Rich;Sexual Content;Nudity;Superhero;Singleplayer;Romance;Comedy;Choose Your Own Adventure;Episodic,1
+8.44,35,Action,Tower Defense;Strategy;City Builder;Minimalist;Medieval;Action;Action RTS;Base Building;Building;3D,0
+29.99,0,Action,Early Access;Action;RPG;Action RPG;Dark;MMORPG;Dungeon Crawler;Character Customization;Isometric;Horror,1
+39.99,0,Action,Action;RPG;Action RPG;Hack and Slash;Strategy;Action-Adventure;Dungeon Crawler;Isometric;Dark Fantasy;Dark,1
+59.99,40,Simulation,Grand Strategy;Historical;4X;Military;Strategy;Simulation;Diplomacy;Multiplayer;City Builder;War,1
+49.99,0,Action,Turn-Based Combat;Story Rich;Fantasy;Great Soundtrack;RPG;Singleplayer;JRPG;Exploration;Lore-Rich;Adventure,1
+24.99,50,Action,Open World;Western;Story Rich;Singleplayer;Action;Zombies;Action-Adventure;Third-Person Shooter;Atmospheric;Adventure,0
+39.99,0,Action,Horror;Multiplayer;Co-op;Survival Horror;Psychological Horror;First-Person;PvE;Stealth;Character Customization;Action,1
+39.99,0,Action,Souls-like;Online Co-Op;Multiplayer;Roguelike;Co-op;Singleplayer;PvE;Third Person;Action;Roguelite,1
+19.99,0,Action,Early Access;Base Building;Survival;Open World Survival Craft;Automation;Co-op;Open World;Multiplayer;Crafting;Exploration,1
+49.99,0,Action,Action;Adventure;Female Protagonist;Survival Horror;Horror;Supernatural;Action-Adventure;RPG;Third Person;3D,0
+6.99,0,Casual,Multiplayer;Casual;PvP;Online Co-Op;Gambling;Co-op;Indie;Funny;FPS;3D,1
+49.99,50,RPG,Sports;Golf;Simulation;Realistic;Character Customization;Multiplayer;Third Person;Family Friendly;Singleplayer;Co-op,0
+69.99,0,Action,FPS;PvE;Looter Shooter;Open World;Co-op;Action RPG;Loot;First-Person;Action-Adventure;RPG,1
+10.79,10,Action,Adventure;Casual;Platformer;3D Platformer;Collectathon;Exploration;2.5D;3D Vision;Abstract;Colorful,0
+19.99,0,Casual,Simulation;Management;Economy;Multiplayer;Singleplayer;Trading;First-Person;Immersive Sim;Life Sim;Building,1
+29.99,0,Action,Survival;Multiplayer;Action;Adventure;Base Building;Co-op;Open World;Exploration;Crafting;Early Access,1
+59.99,0,Action,Action;Open World;Superhero;Singleplayer;Adventure;Action-Adventure;Story Rich;Third Person;Comic Book;Stealth,1
+49.99,0,Action,Co-op;Split Screen;Local Co-Op;Female Protagonist;Action-Adventure;Online Co-Op;Fantasy;Sci-fi;3D Platformer;Story Rich,1
+9.59,20,Action,Early Access;Simulation;Casual;Action;Co-op;Character Customization;Life Sim;First-Person;Open World;Base Building,0
+19.99,0,Action,Early Access;Survival;Open World;Zombies;Base Building;Co-op;Post-apocalyptic;Multiplayer;Exploration;RPG,0
+49.99,0,Action,Extraction Shooter;Psychological Horror;Shooter;Tactical;Gun Customization;Looter Shooter;FPS;Military;First-Person;Multiplayer,1
+13.49,55,Action,Base Building;Open World Survival Craft;Dwarf;Survival;Exploration;Online Co-Op;Crafting;Building;Adventure;Multiplayer,0
+19.99,0,Indie,Early Access;Sandbox;Automobile Sim;Driving;Building;Simulation;3D;Casual;Racing;Realistic,0
+34.99,0,Action,Survival;Online Co-Op;Open World Survival Craft;Crafting;Base Building;Sci-fi;Exploration;Co-op Campaign;Multiplayer;Early Access,1
+13.99,30,Action,Action;Racing;Simulation;Funny;Destruction;Sandbox;Puzzle;3D;Colorful;Stylized,0
+26.79,33,Action,Cozy;Open World;Adventure;Cute;Simulation;Life Sim;Exploration;Casual;Colorful;Relaxing,0
+19.99,60,Action,Choices Matter;LGBTQ+;Female Protagonist;Story Rich;Choose Your Own Adventure;Romance;Third Person;Mystery;Emotional;Action,0
+19.99,0,Indie,Zombies;Simulation;Singleplayer;Post-apocalyptic;Choices Matter;First-Person;Realistic;3D;Military;Atmospheric,1
+13.49,55,Action,Resource Management;Medieval;Historical;Zombies;Colony Sim;Base Building;Difficult;Action RTS;Survival;RTS,0
+39.99,0,Action,Early Access;Action RPG;Online Co-Op;Souls-like;Combat;Hack and Slash;Open World;Exploration;RPG;Cinematic,1
+69.99,0,Action,Action;Action RPG;Souls-like;RPG;Open World;Hack and Slash;Difficult;Third Person;Dark Fantasy;Fantasy,1
+39.99,0,Adventure,Life Sim;Character Customization;Simulation;Realistic;Singleplayer;Building;Family Friendly;Romance;Sandbox;Immersive Sim,1
+14.99,40,Early Access,Early Access;Mechs;Crafting;Base Building;Open World Survival Craft;Farming Sim;Online Co-Op;Resource Management;Agriculture;Exploration,0
+44.99,0,Action,Survival;Zombies;Multiplayer;Open World;Open World Survival Craft;Base Building;Post-apocalyptic;Online Co-Op;Voxel;Building,1
+29.99,0,Adventure,Early Access;Horses;Historical;Exploration;Nature;Survival;Open World;Mythology;Female Protagonist;Simulation,0
+23.99,0,Adventure,Base Building;Open World Survival Craft;Survival;Online Co-Op;Co-op;Building;Crafting;Open World;Space;Exploration,1
+24.99,0,Casual,Casual;Simulation;Relaxing;Local Multiplayer;Sandbox;Multiplayer;Online Co-Op;Local Co-Op;First-Person;Immersive Sim,0
+33.32,0,Action,Early Access;Realistic;FPS;Shooter;Military;Co-op;VR;Multiplayer;Horror;Zombies,1
+9.99,0,Action,Horror;Multiplayer;Online Co-Op;Psychological Horror;Co-op;Survival Horror;First-Person;Escape Room;Exploration;Adventure,1
+59.99,0,Racing,Racing;Sports;Driving;Automobile Sim;Arcade;Simulation;Singleplayer;Multiplayer;Physics;Realistic,0
+7.99,20,Action,Horror;Multiplayer;Procedural Generation;Adventure;Exploration;Choices Matter;Female Protagonist;Supernatural;Surreal;First-Person,0
+3.99,60,Massively Multiplayer,Massively Multiplayer;MMORPG;Open World;RPG;Character Customization;Medieval;Multiplayer;Adventure;Action RPG;PvP,1
+29.99,0,Action,Survival;Open World;Medieval;City Builder;Crafting;Online Co-Op;Multiplayer;Building;Simulation;RPG,0
+59.99,0,Racing,Racing;Sports;Simulation;Multiplayer;VR;Driving;Automobile Sim;PvP;Co-op;Online Co-Op,1
+29.99,0,Action,Open World;Adventure;Action;Multiplayer;Online Co-Op;First-Person;Exploration;Singleplayer;Shooter;Character Customization,0
+29.99,0,Action,Action;Roguelike;Roguelite;Hack and Slash;Mythology;Action Roguelike;RPG;Female Protagonist;Dungeon Crawler;Action RPG,1
+59.99,0,Action,Action;Singleplayer;Adventure;FPS;Action-Adventure;3D;Comedy;Shooter;First-Person;Sci-fi,0
+9.74,35,Indie,Roguelike;Base Building;RTS;Tower Defense;Dark Fantasy;Fantasy;Strategy;Resource Management;City Builder;Roguelite,0
+59.99,0,Action,Action;Adventure;Action-Adventure;RPG;Hack and Slash;Mythology;Cinematic;Story Rich;Action RPG;Third Person,1
+7.49,25,Action,Action Roguelike;Roguelike;Bullet Hell;Roguelite;Indie;Survival;Loot;Action;Arcade;Singleplayer,1
+39.99,0,RPG,RPG;Turn-Based Combat;Strategy;Character Customization;Choices Matter;Turn-Based Strategy;Turn-Based Tactics;CRPG;Story Rich;Adventure,1
+8.79,12,Action,Tower Defense;Strategy;Action;Singleplayer;Roguelike;2D;Funny;Tactical;Cartoony;Family Friendly,0
+59.99,0,Action,Fighting;3D Fighter;Multiplayer;Action;Local Multiplayer;PvP;eSports;Arcade;Singleplayer;Competitive,1
+48.99,30,Adventure,Multiple Endings;Story Rich;Visual Novel;Anime;Turn-Based Strategy;Adventure;Dark Humor;Dark Comedy;Turn-Based Tactics;Dystopian ,0
+49.99,50,Action,Anime;Multiplayer;Action;3D Fighter;Local Multiplayer;Fighting;PvP;Combat;Martial Arts;Singleplayer,1
+14.99,0,Casual,Card Game;Roguelike;Roguelike Deckbuilder;Deckbuilding;Singleplayer;Strategy;Pixel Graphics;Replay Value;Roguelite;Indie,1
+12.99,0,Simulation,Simulation;Management;Economy;Singleplayer;Collectathon;Capitalism;Trading Card Game;Card Game;Early Access;Trading,1
+10.99,45,Indie,Strategy;Tower Defense;2D;Cartoon;Singleplayer;Cartoony;Fantasy;Dragons;Building;Funny,0
+11.99,20,Action,Action;Roguelite;Arcade;Bullet Hell;Roguelike;Action Roguelike;Shoot 'Em Up;Top-Down Shooter;2D;Pixel Graphics,1
+29.99,50,Action,Action;Adventure;RPG;Singleplayer;Action RPG;JRPG;3D;Action-Adventure;Colorful;Emotional,0
+24.99,50,RPG,Tactical RPG;Turn-Based Tactics;Fantasy;PvE;Party-Based RPG;Tabletop;Turn-Based Strategy;RPG;Strategy;Isometric,0
+27.99,20,Racing,Racing;Simulation;Combat Racing;Destruction;Automobile Sim;Realistic;Multiplayer;3D;Driving;First-Person,0
+17.99,10,Adventure,Simulation;Adventure;Exploration;Open World;Third Person;Family Friendly;Character Customization;Co-op;Cozy;Creature Collector,0
+39.99,0,Casual,Early Access;Farming Sim;Life Sim;RPG;Building;Casual;Sandbox;Simulation;Crafting;Relaxing,1
+39.99,0,Simulation,Strategy;Base Building;City Builder;Simulation;Grand Strategy;Historical;Colony Sim;Sandbox;Management;Building,1
+69.99,0,RPG,RPG;JRPG;Creature Collector;Party-Based RPG;Anime;3D;Collectathon;Cute;Time Travel;Fantasy,0
+34.99,0,Indie,Strategy;Interactive Fiction;Space Sim;Management;Roguelike;Choose Your Own Adventure;Aliens;Sci-fi;3D;Futuristic,1
+59.99,0,Action,Open World;Action;Story Rich;Singleplayer;Adventure;Stealth;Combat;Ninja;Third Person;Souls-like,1
+29.99,0,Action,Stylized;Indie;Adventure;Exploration;Atmospheric;Singleplayer;Survival;Sports;Action-Adventure;Unforgiving,1
+59.99,0,Action,Mythology;Action RPG;Action;Souls-like;RPG;Combat;Story Rich;Singleplayer;Action-Adventure;Drama,1
+49.99,0,RPG,RPG;Open World;Fantasy;Singleplayer;Adventure;Exploration;Character Customization;First-Person;Action RPG;Third Person,1
+24.99,0,Indie,Story Rich;Great Soundtrack;Pixel Graphics;Funny;RPG;Singleplayer;Bullet Hell;Emotional;2D;Comedy,1
+19.79,34,Action,Early Access;Action RPG;Online Co-Op;Crafting;Physics;Action-Adventure;Adventure;Fantasy;Action;Colorful,0
+59.99,0,Action,Zombies;Open World;Multiplayer;First-Person;Parkour;Horror;Action;Co-op Campaign;Gore;Singleplayer,1
+21.99,0,Action,Extraction Shooter;PvE;Realistic;FPS;Action;Gun Customization;Tactical;Early Access;Online Co-Op;Shooter,0
+9.99,0,Action,Early Access;Horror;Online Co-Op;First-Person;Atmospheric;Aliens;Survival Horror;Stealth;Multiplayer;Exploration,0
+14.99,50,Simulation,LGBTQ+;Sexual Content;Dating Sim;Romance;Simulation;Singleplayer;Comedy;Multiple Endings;Choose Your Own Adventure;Cute,0
+7.99,80,Action,Casual;LEGO;Action;Family Friendly;Adventure;3D Platformer;Multiplayer;Action-Adventure;Co-op;Local Co-Op,0
+9.99,0,Indie,Simulation;Life Sim;Sandbox;Creature Collector;2D;Colorful;Pixel Graphics;Agriculture;Capitalism;Gambling,0
+59.99,0,Action,Female Protagonist;Action;Sexual Content;Souls-like;Hack and Slash;Singleplayer;Third Person;Action RPG;Post-apocalyptic;Adventure,1
+35.99,40,RPG,RPG;JRPG;Pixel Graphics;Turn-Based Combat;Singleplayer;2.5D;Fantasy;Remake;Story Rich;Cute,0
+5.59,30,Action,Horror;Online Co-Op;Procedural Generation;Exploration;Action Roguelike;Comedy;Physics;Multiplayer;Co-op;Funny,1
+34.99,0,Action,Early Access;Survival;Open World;Base Building;Crafting;Exploration;Atmospheric;Simulation;Sandbox;Lore-Rich,0
+24.99,0,Action,Action;Hack and Slash;Action RPG;Adventure;RPG;Loot;Isometric;Dungeon Crawler;Early Access;Fantasy,0
+19.99,0,Action,Metroidvania;Difficult;Indie;Great Soundtrack;Souls-like;2D;Singleplayer;Platformer;Exploration;Female Protagonist,1
+14.44,15,Adventure,Open World Survival Craft;Mars;Base Building;Exploration;Robots;Sandbox;Space Sim;Building;Crafting;Open World,0
+6.99,30,Casual,Puzzle;Casual;Relaxing;Cute;Logic;Cozy;Wholesome;Colorful;Family Friendly;Singleplayer,0
+14.99,0,Indie,Horror;Psychological Horror;Choices Matter;Singleplayer;Indie;Story Rich;Atmospheric;Multiple Endings;Dark;First-Person,1
+29.99,0,Action,Open World;Survival;Open World Survival Craft;Multiplayer;Co-op;Online Co-Op;Early Access;Crafting;Building;Exploration,1
+24.99,0,Action,Roguelike;FPS;Online Co-Op;PvE;Roguelite;Looter Shooter;First-Person;Horror;Dungeon Crawler;Shooter,0
+69.99,0,Action,Action;Adventure;Open World;Female Protagonist;Ninja;Stealth;Assassin;Combat;3D;Singleplayer,1
+7.49,75,Action,Action Roguelike;Co-op;Multiplayer;PvE;Adventure;Story Rich;Action;Controller;2.5D;Strategy,0
+29.99,0,Adventure,Casual;Strategy;Party Game;Board Game;Trivia;2D;Cartoony;Colorful;Cute;Comedy,0
+4.99,0,Indie,Indie;Multiplayer;Dark;PvP;Co-op;Funny;Online Co-Op;Casual;Puzzle;Strategy,0
+34.99,0,Action,Simulation;Realistic;Multiplayer;Open World;Nature;Science;Early Access;Immersive Sim;Atmospheric;Adventure,0
+4.99,0,Adventure,Co-op;Adventure;Platformer;Casual;Puzzle Platformer;Multiplayer;Online Co-Op;Simulation;3D Platformer;Action-Adventure,1
+49.99,0,Action,Story Rich;Post-apocalyptic;Third-Person Shooter;Action-Adventure;LGBTQ+;Horror;Third Person;Action;Stealth;Emotional,1
+13.99,0,Indie,Early Access;Farming Sim;Dating Sim;Life Sim;RPG;Pixel Graphics;Romance;Simulation;Cute;Farming,0
+16.19,10,Casual,Hidden Object;Cozy;Wholesome;Casual;Creature Collector;Relaxing;Puzzle;Cute;Colorful;Hand-drawn,0
+59.99,0,Action,Open World;FPS;Post-apocalyptic;Survival;Atmospheric;Singleplayer;Shooter;Exploration;RPG;Story Rich,1
+28.99,0,Action,Action;Adventure;Beat 'em up;Pixel Graphics;2D;Funny;Retro;Female Protagonist;4 Player Local;Local Co-Op,0
+11.99,60,Adventure,Physics;Sandbox;Exploration;Open World;Simulation;Character Customization;3D;Action-Adventure;Casual;Comedy,0
+23.99,20,Action,Early Access;RPG;Shop Keeper;Action-Adventure;Roguelike;Inventory Management;Roguelite;Action;Procedural Generation;Exploration,0
+15.99,20,Adventure,Survival;Base Building;Story Rich;Crafting;Mining;Open World;Exploration;Sandbox;Sci-fi;Narrative,0
+59.99,0,Strategy,Grand Strategy;Resource Management;4X;Strategy;Trading;Historical;Multiplayer;Simulation;Alternate History;Wargame,1
+49.99,0,Simulation,Simulation;Sandbox;Strategy;Building;City Builder;3D;Singleplayer;God Game;Economy;Realistic,0
+39.99,0,Racing,Racing;Automobile Sim;Driving;Multiplayer;Realistic;VR;Simulation;Singleplayer;PvP;Immersive Sim,0
+14.99,0,Action,Multiplayer;Simulation;Crime;Online Co-Op;Heist;First-Person;FPS;Co-op Campaign;Action;Action-Adventure,0
+14.99,25,Adventure,Strategy;Tower Defense;2D;Fantasy;Pixel Graphics;Cartoony;Casual;Singleplayer;Tactical;Funny,0
+5.24,25,Casual,Tower Defense;Strategy;Minimalist;Management;Relaxing;Casual;Arcade;Clicker;Shooter;Combat,0
+8.99,10,Indie,Simulation;Management;Economy;Post-apocalyptic;Sandbox;Building;Capitalism;Crafting;Immersive Sim;FPS,0
+29.99,0,Strategy,Strategy;RTS;3D;Base Building;Story Rich;Mythology;Lore-Rich;Resource Management;Singleplayer;Fantasy,0
+19.99,0,Action,Open World;Survival;Exploration;Sandbox;Pixel Graphics;Multiplayer;Crafting;Building;Co-op;Base Building,1
+7.99,0,Casual,Puzzle;Creature Collector;Cooking;Nature;First-Person;Sandbox;Cute;3D;Relaxing;Casual,1
+59.99,0,Simulation,Strategy;Simulation;City Builder;Sandbox;RTS;Building;Economy;Choose Your Own Adventure;Exploration;Historical,0
+29.99,0,Adventure,Puzzle;Exploration;Mystery;Investigation;Roguelite;Singleplayer;Story Rich;First-Person;Indie;Adventure,0
+12.99,35,Action,Walking Simulator;Action;Adventure;Comedy;Exploration;Casual;Funny;Third Person;3D;Physics,0
+9.99,0,Action,Action;Adventure;Horror;Fishing;Multiplayer;3D;First-Person;Online Co-Op;Co-op;Atmospheric,0
+39.99,0,Action,Action;Anime;Action RPG;Online Co-Op;Combat;Story Rich;Hack and Slash;Singleplayer;RPG;PvE,0
+14.74,41,Action,Early Access;Stylized;Gun Customization;Difficult;Roguelite;Boomer Shooter;Dungeon Crawler;Shooter;FPS;Roguelike,0
+14.99,0,Action,Early Access;Online Co-Op;Action Roguelike;Third-Person Shooter;Multiplayer;Roguelite;Action;Co-op;Singleplayer;Funny,1
+34.99,0,Action,Survival;Open World;Base Building;Multiplayer;Vampire;Crafting;Online Co-Op;PvE;PvP;Hack and Slash,1
+14.99,0,Casual,Building;Design & Illustration;Relaxing;Sandbox;Cozy;Casual;Medieval;Cute;Indie;Procedural Generation,0
+19.99,0,Action,Co-op;PvE;Space;FPS;Sci-fi;Action;Action Roguelike;First-Person;Exploration;Roguelite,0
+20.99,65,Action,LGBTQ+;Fantasy;Singleplayer;RPG;Politics;Action RPG;Strategy;CRPG;Turn-Based Tactics;Character Customization,1
+22.49,10,Action,Spectacle fighter;Bullet Hell;Hack and Slash;Female Protagonist;Action RPG;Anime;Character Action Game;3D Fighter;Cute;3D,0
+69.99,0,Action,Stealth;Action;Story Rich;Cinematic;Cold War;Remake;Military;Singleplayer;Third-Person Shooter;Action-Adventure,0
+14.99,0,Indie,Early Access;Automation;Building;Physics;Mining;Strategy;Simulation;Crafting;Management;Base Building,0
+12.99,0,Casual,Early Access;Immersive Sim;Simulation;Management;Singleplayer;Economy;Sandbox;Building;Capitalism;Base Building,0
+9.99,0,Action,Multiplayer;Social Deduction;Conversation;Space;Investigation;Action;Casual;First-Person;Sci-fi;Puzzle,1
+39.99,0,Action,Anime;Action RPG;JRPG;Online Co-Op;Action;Multiplayer;Fantasy;RPG;Female Protagonist;Singleplayer,1
+19.99,0,Action,Survival;Zombies;Open World;Multiplayer;Base Building;Crafting;Sandbox;Isometric;Post-apocalyptic;PvP,1
+21.24,15,Indie,City Builder;Cozy;Building;Voxel;Strategy;Cute;Simulation;Economy;Relaxing;Management,0
+14.99,50,Action,Tower Defense;Co-op;Third-Person Shooter;Roguelite;Action;Strategy;Physics;Funny;Fantasy;PvE,0
+19.99,0,Adventure,Logic;Co-op;Level Editor;Puzzle;Escape Room;Atmospheric;Adventure;Casual;Indie;First-Person,0
+39.99,0,Adventure,Simulation;Building;Driving;Physics;Online Co-Op;Adventure;Automobile Sim;Automation;Multiplayer;Nature,0
+29.99,0,Action,Cute;Relaxing;Singleplayer;Open World;Colorful;First-Person;Creature Collector;Adventure;Simulation;Family Friendly,1
+16.24,35,Action,Adventure;Multiplayer;Open World;Sandbox;Simulation;Casual;Action;Funny;Co-op;Indie,1
+14.39,20,Indie,Strategy;Card Game;Roguelike;Deckbuilding;Dark Fantasy;Atmospheric;Magic;Singleplayer;2D;Indie,0
+29.99,0,Adventure,Early Access;Open World Survival Craft;Building;Colony Sim;Resource Management;Automation;Sandbox;Open World;Survival;Hunting,0
+4.94,67,Action,Early Access;Co-op;Action Roguelike;Local Co-Op;Hack and Slash;Multiplayer;Online Co-Op;Casual;Arcade;Crafting,0
+59.99,0,Adventure,RPG;JRPG;3D;Cute;Combat;Singleplayer;Turn-Based;Turn-Based Combat;Time Travel;Party-Based RPG,0
+2.99,0,Casual,Casual;Simulation;Creature Collector;Sandbox;Idler;Cute;2D;Cartoony;Indie;Funny,0
+69.99,0,Action,Psychological Horror;Horror;Female Protagonist;Survival Horror;Story Rich;Souls-like;Action;Psychological;Adventure;Action-Adventure,1
+69.99,0,Action,Action;Shooter;Multiplayer;FPS;Singleplayer;Capitalism;First-Person;Military;Artificial Intelligence;PvP,0
+24.99,0,Action,Roguelike;Co-op;Action Roguelike;Action;Online Co-Op;Multiplayer;Roguelite;Difficult;Singleplayer;Indie,0
+29.99,0,Simulation,Simulation;Physics;Realistic;Automation;Management;Immersive Sim;Singleplayer;3D;Automobile Sim;Building,0
+19.99,0,Strategy,Strategy;Auto Battler;Deckbuilding;Card Battler;Card Game;PvP;Asynchronous Multiplayer;PvE;Multiplayer;Fantasy,0
+15.99,20,Casual,Simulation;Driving;Automobile Sim;Trading;Immersive Sim;Life Sim;Open World;Casual;Singleplayer;Management,0
+24.99,0,Racing,Racing;Arcade;Driving;Automobile Sim;Management;3D;Stylized;Third Person;Physics;Multiplayer,0
+1.79,40,Action,Multiplayer;Gambling;Dark;Horror;First-Person;Strategy;Singleplayer;Indie;3D;Psychological,1
+17.99,40,Simulation,Sandbox;Life Sim;Building;Simulation;Character Customization;Management;Immersive Sim;Atmospheric;Singleplayer;Story Rich,0
+13.99,50,Action,RPG;JRPG;Platformer;Character Customization;3D;Cute;Third Person;Action;Voxel;Open World,0
+26.79,33,Action,Sports;Football (Soccer);Multiplayer;PvP;eSports;Online Co-Op;Arcade;Simulation;Team-Based;Immersive,1
+7.99,0,Action,Online Co-Op;Horror;Co-op;Funny;Multiplayer;Action;Indie;Action-Adventure;Gore;Team-Based,0
+24.99,0,Indie,Massively Multiplayer;RPG;Indie;MMORPG;Fantasy;Open World;Early Access;Sandbox;Crafting;Sexual Content,1
+7.79,35,Simulation,Base Building;Tower Defense;RTS;Real-Time with Pause;Action RTS;Resource Management;Colony Sim;City Builder;Strategy;Sandbox,0
+8.99,0,Action,Horror;Online Co-Op;Psychological Horror;Multiplayer;Indie;Supernatural;Exploration;Realistic;Adventure;PvE,0
+16.99,15,Action,Adventure;RPG;Action;Party-Based RPG;CRPG;Action-Adventure;Isometric;3D;Fantasy;Atmospheric,0
+7.99,0,Adventure,3D;First-Person;Psychological Horror;Physics;Clicker;Surreal;Creature Collector;Colorful;Singleplayer;Adventure,1
+69.99,0,Action,Racing;Multiplayer;Family Friendly;Combat Racing;Singleplayer;Local Multiplayer;Action-Adventure;Co-op;PvP;Local Co-Op,0
+9.99,0,Action,Gambling;Roguelite;Psychological Horror;Roguelike;Strategy;First-Person;Dark Humor;3D;Horror;Psychological,1
+17.99,40,Adventure,City Builder;Survival;Open World;Base Building;Medieval;Life Sim;Multiplayer;Building;Crafting;RPG,0
+49.99,0,Action,Naval Combat;Simulation;Strategy;Cold War;Real Time Tactics;Military;Singleplayer;Naval;War;Real-Time,0
+5.99,80,Action,Sports;Action;Flight;Arcade;Third Person;Magic;PvP;Supernatural;Character Customization;PvE,0
+13.99,30,Action,Fast-Paced;Parkour;Roguelite;Female Protagonist;Action;3D Platformer;Runner;Singleplayer;Adventure;Racing,0
+14.99,25,Adventure,Point & Click;Adventure;Comedy;Puzzle;Funny;Cartoon;3D;Cartoony;Colorful;Comic Book,0
+69.99,0,Racing,Racing;Open World;Multiplayer;Driving;Arcade;Sandbox;Singleplayer;PvP;Online Co-Op;Sports,0
+9.99,50,Indie,Turn-Based Tactics;Rome;Turn-Based Combat;Perma Death;RPG;Management;Fantasy;Turn-Based Strategy;Base Building;Pixel Graphics,0
+59.99,0,Action,Survival Horror;Horror;Sci-fi;Third-Person Shooter;Combat;Difficult;Post-apocalyptic;Story Rich;Atmospheric;Time Travel,0
+12.99,0,Action,Survival;Online Co-Op;Post-apocalyptic;Multiplayer;Horror;Open World;Co-op;Survival Horror;PvE;Crafting,0
+29.99,50,Action,RPG;JRPG;Party-Based RPG;Action RPG;3D;Cute;Action;Lore-Rich;Story Rich;Fantasy,0
+29.99,25,Action,RTS;Strategy;Base Building;Singleplayer;Multiplayer;Isometric;3D;Real-Time;War;Action,0
+39.99,0,Action,FPS;Dark Fantasy;Extraction Shooter;Roguelite;Souls-like;Shooter;RPG;Early Access;PvE;Exploration,0
+29.99,0,Action,VR;Swordplay;Moddable;Sandbox;Gore;Magic;Action;Violent;Physics;Medieval,1
+23.99,20,Adventure,Procedural Generation;Turn-Based Combat;Open World;Turn-Based;Transhumanism;Sci-fi;Traditional Roguelike;Replay Value;Roguelike;RPG,0
+69.99,0,Action,Psychological Horror;Horror;Survival Horror;Story Rich;Atmospheric;Psychological;Remake;Great Soundtrack;Singleplayer;Third Person,1
+49.99,0,Action,RPG;Adventure;Story Rich;Fantasy;Character Customization;Singleplayer;Choices Matter;Open World;Exploration;Action,0
+29.99,0,Strategy,Strategy;RTS;Singleplayer;Multiplayer;Online Co-Op;Sci-fi;Base Building;Co-op;PvE;Action RTS,0
+27.99,20,Action,Early Access;RPG;Action RPG;Hack and Slash;Mythology;Action;Dungeon Crawler;Open World;3D;Character Customization,0
+29.99,0,Action,Life Sim;Survival;Nature;Open World;Multiplayer;Co-op;Online Co-Op;PvE;RPG;Realistic,0
+14.99,0,Indie,Management;Roguelite;Capitalism;Mining;Economy;Time Management;Roguelike;Perma Death;Nature;Underground,0
+5.59,20,Indie,Roguelike Deckbuilder;Tower Defense;Auto Battler;Automation;Strategy;Inventory Management;Programming;Deckbuilding;Roguelike;Roguelite,0
+14.99,0,Indie,Simulation;Online Co-Op;Cooking;Multiplayer;Management;Co-op;Indie;First-Person;3D;Singleplayer,0
+29.99,0,RPG,RPG;JRPG;3D;Fantasy;PvP;Singleplayer;Multiplayer;Story Rich;Adventure;Exploration,0
+24.99,0,Action,Simulation;Crime;Gore;Singleplayer;First-Person;Relaxing;Mature;Atmospheric;Action;Funny,1
+9.99,0,Action,Horror;Co-op;First-Person;Online Co-Op;Action;PvE;Adventure;Roguelike;Action-Adventure;Dungeon Crawler,1
+19.99,0,Massively Multiplayer,Racing;Open World;Multiplayer;Automobile Sim;Driving;PvP;Sandbox;Simulation;Exploration;Sports,0
+23.44,33,Indie,City Builder;Simulation;Medieval;Strategy;Sandbox;Management;Resource Management;Relaxing;Building;Economy,1
+19.99,20,Adventure,Story Rich;Turn-Based Tactics;Funny;RPG;Singleplayer;Emotional;2D;Comedy;Fantasy;Soundtrack,0
+24.99,0,Action,Multiplayer;Automobile Sim;Adventure;Driving;Simulation;Action;Exploration;Casual;Co-op;Survival,0
+11.36,35,Strategy,Tower Defense;Strategy;Base Building;Roguelike;RTS;Tactical;Roguelite;Choices Matter;Procedural Generation;Resource Management,0
+7.77,0,Action,Simulation;Gambling;Multiplayer;Arcade;Action;Party;FPS;PvP;3D;Physics,0
+17.59,20,Adventure,Early Access;Strategy;Roguelike;Creature Collector;Party-Based RPG;JRPG;Dungeon Crawler;Turn-Based Combat;Difficult;Dark Fantasy,0
+16.99,15,Action,Action;Adventure;3D Platformer;Comedy;Platformer;Action-Adventure;Sandbox;Exploration;Collectathon;3D,0
+24.99,0,Action,Action Roguelike;Co-op;Roguelite;Hack and Slash;Dungeon Crawler;Multiplayer;PvE;Indie;Online Co-Op;Replay Value,0
+24.99,0,RPG,Dungeon Crawler;Online Co-Op;PvE;RPG;Party-Based RPG;Loot;MMORPG;Team-Based;Fantasy;Third Person,0
+3.74,85,Action,Action RPG;Online Co-Op;Loot;Dungeon Crawler;Third Person;Exploration;Action;RPG;Adventure;Controller,0
+11.99,20,Indie,Early Access;Tower Defense;Strategy;Roguelite;Base Building;Deckbuilding;3D;Indie;Roguelike;Singleplayer,0
+69.99,0,Action,RPG;Singleplayer;Action RPG;Open World;Exploration;First-Person;Adventure;Sci-fi;Action;Character Customization,0
+69.99,0,Action,Action;RPG;Souls-like;Action RPG;Anime;Character Customization;Singleplayer;JRPG;Open World;Vampire,1
+14.99,50,RPG,Strategy;Simulation;Grand Strategy;Base Building;City Builder;Management;Historical;Building;Sandbox;Colony Sim,0
+26.79,33,Action,3D Platformer;Platformer;Adventure;Funny;Action;Family Friendly;Story Rich;Puzzle Platformer;Collectathon;Third Person,0
+19.99,0,Casual,Cozy;Management;Life Sim;Relaxing;Casual;Collectathon;Hand-drawn;Simulation;Cute;Trading,0
+14.99,0,Massively Multiplayer,Cozy;Horses;Mystery;Exploration;Open World;Investigation;Story Rich;Relaxing;Female Protagonist;Psychological Horror,0
+29.99,0,Action,Sandbox;Building;Survival;Space;Sci-fi;Physics;Simulation;Destruction;Moddable;Singleplayer,0
+24.99,0,Action,Singleplayer;Sci-fi;Psychological Horror;Atmospheric;Cinematic;Dark;Adventure;Horror;Puzzle;Walking Simulator,0
+29.99,0,Casual,Simulation;Casual;Strategy;Building;City Builder;Sandbox;Life Sim;Exploration;Management;Cartoony,0
+9.09,30,Adventure,Psychological Horror;Horror;Story Rich;Atmospheric;Retro;Indie;Psychological;Gore;Walking Simulator;Dark,1
+19.99,0,Action,Early Access;Adventure;Open World;Vampire;Base Building;Survival;Crafting;Online Co-Op;Atmospheric;Exploration,0
+29.99,40,RPG,JRPG;Tactical RPG;Party-Based RPG;3D;Controller;Story Rich;Lore-Rich;RPG;Fantasy;Class-Based,0
+49.99,0,Strategy,Strategy;Wargame;Modern;RTS;Real Time Tactics;Action RTS;War;Tactical;Deckbuilding;Realistic,1
+59.99,0,RPG,RPG;Casual;JRPG;Action;City Builder;Action-Adventure;Exploration;Cute;Party-Based RPG;3D,0
+16.49,45,Action,Singleplayer;Exploration;Co-op;Survival;Base Building;Open World;Crafting;Adventure;Open World Survival Craft;Action,0
+15.99,20,Action,Indie;Adventure;Action;Sports;Skateboarding;RPG;Surreal;Atmospheric;Demons;Skating,0
+29.99,0,Racing,Racing;Early Access;Automobile Sim;Singleplayer;Physics;3D;VR;Asynchronous Multiplayer;Time Attack;Realistic,0
+49.99,0,RPG,RPG;Fantasy;Singleplayer;First-Person;Story Rich;Magic;Adventure;Character Customization;Choices Matter;Combat,0
+39.99,0,Action,Wargame;Military;Real Time Tactics;RTS;Strategy;Cold War;War;Turn-Based Strategy;Tanks;PvP,0
+24.99,0,Adventure,Early Access;Colony Sim;Survival;Open World Survival Craft;Multiplayer;Vikings;Sandbox;Base Building;Online Co-Op;Crafting,0
+19.99,50,RPG,RPG;Creature Collector;JRPG;Party-Based RPG;Anime;Turn-Based Combat;3D;Villain Protagonist;Silent Protagonist;Fantasy,0
+11.99,40,Indie,Strategy;Tower Defense;Roguelite;Dark Fantasy;Turn-Based Strategy;Roguelike;Indie;Base Building;City Builder;Management,0
+9.99,0,Casual,Life Sim;Utilities;Creature Collector;Cute;Relaxing;Casual;Atmospheric;Education;Fishing;Character Customization,0
+23.99,60,Action,Adventure;Exploration;Anime;Detective;Action-Adventure;Story Rich;3D;Colorful;Mystery;Atmospheric,0
+17.99,0,Casual,Automation;Medieval;Sandbox;Building;Strategy;Multiplayer;Casual;Singleplayer;Crafting;Base Building,0
+39.99,0,Simulation,Simulation;Strategy;Colony Sim;City Builder;Exploration;Immersive Sim;3D Vision;Realistic;Top-Down;Mars,0
+9.09,30,Action,Dwarf;Action Roguelike;Roguelite;Bullet Hell;Top-Down Shooter;PvE;Top-Down;Arena Shooter;Procedural Generation;Action,1
+44.99,0,Action,Survival;Open World Survival Craft;Multiplayer;Open World;Zombies;Nudity;Massively Multiplayer;Action;Realistic;Singleplayer,1
+39.99,0,Simulation,Simulation;Trains;Transportation;Immersive Sim;Automobile Sim;Driving;America;Strategy;Exploration;First-Person,0
+14.99,0,Casual,Pixel Graphics;Relaxing;Fishing;Idler;Creature Collector;Cozy;Atmospheric;Resource Management;Casual;Minimalist,0
+49.99,0,Action,3D Fighter;Third Person;3D;Combat;Boxing;Controller;Fighting;Sports;Realistic;Multiplayer,0
+7.49,50,Action,Online Co-Op;Simulation;Adventure;Cooking;Management;Fantasy;Co-op;First-Person;Action;Building,0
+49.99,0,Simulation,Space;Strategy;RTS;4X;Singleplayer;Sci-fi;Multiplayer;Tactical;Co-op;PvE,0
+8.99,0,Action,Early Access;Funny;Online Co-Op;Comedy;Exploration;Multiplayer;Dungeon Crawler;First-Person;Voice Control;Fantasy,0
+59.99,0,Adventure,JRPG;RPG;Anime;Party-Based RPG;Turn-Based Strategy;Story Rich;Dating Sim;Adventure;Great Soundtrack;Strategy,1
+22.49,10,Action,Survival;Adventure;Life Sim;Roguelike;Action;Survival Horror;Open World;VR;Nature;Atmospheric,0
+59.99,0,Action,Open World;Singleplayer;Female Protagonist;Action;Exploration;Story Rich;RPG;Post-apocalyptic;Third Person;Sci-fi,0
+14.99,0,Indie,Automobile Sim;Simulation;Open World;Driving;Survival;Realistic;First-Person;Building;Singleplayer;Racing,1
+13.39,33,Action,Hand-drawn;Puzzle Platformer;Action-Adventure;Action;Cute;Adventure;Comic Book;Atmospheric;Puzzle;Fantasy,0
+13.99,0,Casual,Simulation;Management;Life Sim;Immersive Sim;Economy;Crafting;Singleplayer;First-Person;Trading;Building,0
+13.99,30,Adventure,Mystery;Investigation;Detective;Conspiracy;Adventure;2D;Puzzle;Atmospheric;Choices Matter;Crime,0
+49.99,0,Racing,Racing;Driving;Controller;Singleplayer;3D;Automobile Sim;RPG;Arcade;Vehicular Combat;Open World,0
+15.99,0,Indie,Early Access;MMORPG;Open World Survival Craft;Idler;Sandbox;Relaxing;Cozy;Point & Click;Base Building;Exploration,0
+17.99,40,Massively Multiplayer,PvE;Sandbox;Medieval;MMORPG;Crafting;Open World;Base Building;RPG;Exploration;PvP,0
+15.99,0,Simulation,Simulation;Management;Economy;Singleplayer;Trading;Parody ;Early Access;Capitalism;Cats;Cozy,0
+34.99,0,Indie,Building;City Builder;Strategy;Resource Management;Medieval;Agriculture;4X;Historical;Economy;Base Building,1
+19.99,0,Indie,Early Access;Shop Keeper;Crafting;Medieval;RPG;Story Rich;Design & Illustration;3D;Atmospheric;Management,0
+19.99,0,Casual,Cozy;Simulation;Multiple Endings;Satire;Relaxing;Management;Life Sim;Sandbox;Physics;Crime,0
+15.99,20,Action,Early Access;Extraction Shooter;Third-Person Shooter;Post-apocalyptic;Survival;Loot;PvE;Gun Customization;Shooter;Exploration,0
+9.89,67,Adventure,Adventure;Action-Adventure;3D Platformer;2D Platformer;Puzzle Platformer;Cute;3D;2D;Cartoony;Family Friendly,0
+29.99,25,Action,Action;3D;Adventure;Singleplayer;Historical;Controller;Character Customization;Multiplayer;Casual;Tutorial,0
+17.99,0,Action,Adventure;Action;Extraction Shooter;Top-Down Shooter;Looter Shooter;Shooter;Third-Person Shooter;Exploration;Survival;Cute,1
+24.99,0,Action,Beat 'em up;Roguelite;Local Co-Op;Fantasy;Hand-drawn;Action;Adventure;Co-op;Fighting;Side Scroller,0
+69.99,0,Action,Action-Adventure;First-Person;Story Rich;Puzzle;Singleplayer;Adventure;Exploration;Historical;Stealth;Open World,0
+49.99,0,Action,Action;Adventure;Singleplayer;Third-Person Shooter;Multiplayer;Action-Adventure;Stealth;Third Person;War;Sniper,0
+6.99,0,Action,Online Co-Op;Survival Horror;Horror;Co-op;First-Person;Psychological Horror;Atmospheric;Exploration;Open World;Multiplayer,0
+49.99,0,Action,Co-op;Zombies;Gore;First-Person;Action-Adventure;Post-apocalyptic;Horror;Adventure;Action RPG;Dark,0
+11.99,20,Simulation,Early Access;Tower Defense;Automation;Base Building;RTS;Resource Management;Roguelite;Crafting;Procedural Generation;Roguelike,0
+19.99,0,RPG,Open World;Post-apocalyptic;Singleplayer;Exploration;RPG;Adventure;Atmospheric;Shooter;First-Person;Story Rich,0
+24.99,0,Action,Action;Adventure;Vampire;Action-Adventure;Story Rich;3D;Stylized;Horror;Singleplayer;Linear,0
+5.99,25,Action,Early Access;Co-op;Puzzle;Horror;Exploration;Online Co-Op;Co-op Campaign;Psychological Horror;Atmospheric;Stealth,0
+39.99,0,Racing,Early Access;Racing;Simulation;Automobile Sim;Sports;Driving;VR;Realistic;Multiplayer;Physics,0
+9.99,50,Action,RPG;Open World;Dark Fantasy;Adventure;Exploration;First-Person;Story Rich;Magic;3D;Character Customization,0
+69.99,0,Action,Action;FPS;Demons;Dark Fantasy;Singleplayer;Gore;Sci-fi;Cinematic;First-Person;Shooter,1
+39.99,0,Action,Party Game;LEGO;Party;Multiplayer;Local Multiplayer;Casual;4 Player Local;Funny;Minigames;Arcade,0
+39.99,0,Action,FPS;Co-op;Zombies;PvE;Shooter;First-Person;Horror;Gore;Cyberpunk;Action,0
+24.99,0,Action,FPS;Co-op;Online Co-Op;Roguelite;PvE;Roguelike;Multiplayer;Looter Shooter;Indie;Action,0
+19.99,0,Adventure,Open World Survival Craft;Agriculture;Relaxing;Farming Sim;Co-op;Life Sim;Farming;Crafting;Simulation;Sandbox,1
+12.99,0,Casual,Early Access;Simulation;Creature Collector;Collectathon;Immersive Sim;Casual;Relaxing;Management;Science;Strategy,0
+19.99,50,Action,3D Platformer;Action-Adventure;Remake;Family Friendly;Singleplayer;Choose Your Own Adventure;Side Scroller;Exploration;Puzzle Platformer;Cartoon,0
+17.49,30,Adventure,Adventure;Co-op Campaign;LEGO;Local Co-Op;Online Co-Op;Casual;Puzzle;3D Platformer;Puzzle Platformer;Abstract,0
+19.99,0,Action,Adventure;MMORPG;Fantasy;Action;CRPG;Choose Your Own Adventure;3D;RPG;Exploration;Third Person,0
+12.99,0,Indie,Dice;Roguelike;Roguelike Deckbuilder;Deckbuilding;Board Game;Singleplayer;Replay Value;Casual;Pixel Graphics;Strategy,0
+19.99,20,Strategy,Early Access;RTS;Base Building;Strategy;Sci-fi;Management;Resource Management;Tower Defense;Action RTS;Colony Sim,0
+12.99,0,Casual,Building;Design & Illustration;Relaxing;Sandbox;Cozy;Casual;Colorful;Atmospheric;Puzzle;Cute,0
+11.99,40,Casual,Sandbox;Building;Management;Life Sim;Casual;Simulation;Character Customization;Atmospheric;Immersive Sim;Singleplayer,0
+27.99,0,Adventure,Rhythm;Female Protagonist;Music;Story Rich;Anime;Exploration;LGBTQ+;Arcade;Hand-drawn;Visual Novel,0
+29.99,0,Adventure,Tactical RPG;Turn-Based Tactics;Online Co-Op;Board Game;Dungeons & Dragons;Strategy RPG;Class-Based;Tabletop;VR;Fantasy,0
+19.99,0,Simulation,Strategy;City Builder;Real Time Tactics;Medieval;Colony Sim;Building;Sandbox;War;Tower Defense;Economy,0
+17.99,10,Action,Metroidvania;Souls-like;Difficult;Hand-drawn;2D;Exploration;Story Rich;Dark Fantasy;Platformer;Action,0
+22.49,10,Action,Singleplayer;Third Person;Medieval;Action-Adventure;Historical;Narration;Story Rich;Atmospheric;Drama;Spectacle fighter,0
+5.5,0,Casual,Multiplayer;Simulation;Conversation;Funny;Sandbox;Casual;Cartoony;Online Co-Op;Board Game;Colorful,0
+29.99,0,Action,Fighting;Multiplayer;2D Fighter;Indie;Action;Local Multiplayer;4 Player Local;Fantasy;Combat;2.5D,0
+59.99,0,Action,Souls-like;Difficult;Hack and Slash;Anime;Action RPG;Action-Adventure;Third Person;RPG;Action;Dark Fantasy,1
+14.99,0,Indie,Pixel Graphics;Farming Sim;Dark;Cozy;Survival;Resource Management;Nature;RPG;Agriculture;Life Sim,0
+59.99,0,Simulation,Sports;Simulation;Strategy;Football (Soccer);Management;Multiplayer;Singleplayer,1
+24.99,50,RPG,RPG;JRPG;Turn-Based;CRPG;Mystery Dungeon;Story Rich;2D;Comic Book;Anime;Top-Down,0
+14.99,50,Simulation,City Builder;Simulation;Management;Post-apocalyptic;Colony Sim;Resource Management;Exploration;Cute;Nature;Survival,0
+29.99,50,Action,Action;Adventure;RPG;Action RPG;JRPG;Singleplayer;3D;Action-Adventure;Atmospheric;Character Action Game,0
+22.49,25,Action,Crime;Detective;Sandbox;Open World;Top-Down Shooter;Singleplayer;Noir;Investigation;Simulation;3D,0
+44.99,0,Simulation,City Builder;Strategy;Survival;Resource Management;Post-apocalyptic;Simulation;Singleplayer;Steampunk;Management;Base Building,0
+29.99,0,Action,Open World Survival Craft;Co-op;Trains;Multiplayer;Survival;Base Building;Open World;Crafting;Online Co-Op;Adventure,0
+17.99,0,Action,Narration;Horror;FPS;Shooter;Action-Adventure;First-Person;Story Rich;Linear;Action;Puzzle,1
+14.99,0,Early Access,Early Access;Parkour;First-Person;Horror;3D Platformer;Roguelike;Platformer;Pixel Graphics;Adventure;Precision Platformer,0
+19.99,0,Simulation,Strategy;Simulation;Roguelite;Gambling;Crime;Economy;Management;Roguelike;Anime;3D,0
+19.99,0,Adventure,Cozy;Exploration;Crafting;Survival;Cute;Nature;Building;Base Building;Life Sim;2D,0
+9.99,0,Casual,Music;Rhythm;Education;Simulation;Rock Music;Casual;Family Friendly;Tutorial;Moddable;Software,0
+69.99,0,Action,Action;Hack and Slash;Adventure;Ninja;Gore;Violent;Action-Adventure;Singleplayer;3D;Difficult,0
+19.49,35,Action,Early Access;Extraction Shooter;PvE;Post-apocalyptic;Looter Shooter;Third-Person Shooter;Horror;Difficult;Dystopian ;Third Person,0
+39.99,0,Action,Early Access;Naval;Tactical;Military;Naval Combat;Historical;Simulation;RTS;Strategy;PvE,0
+19.99,0,Strategy,Tower Defense;Local Multiplayer;Zombies;Local Co-Op;Retro;Casual;Remake;Comedy;Singleplayer;Cartoony,0
+9.99,50,Casual,Casual;Wholesome;Relaxing;Simulation;Singleplayer;Shop Keeper;Cozy;Time Management;Crafting;Colorful,0
+14.99,0,Action,Early Access;FPS;Online Co-Op;Action Roguelike;Roguelite;Co-op;Action;Roguelike;Shooter;Multiplayer,0
+69.99,0,Action,Hack and Slash;Spectacle fighter;Musou;Wargame;Martial Arts;Action RPG;RPG;Strategy;Dating Sim;Historical,1
+24.99,0,Adventure,Simulation;Dog;Cats;Cute;Multiplayer;Family Friendly;Realistic;Casual;Life Sim;Management,0
+49.99,0,Action,Story Rich;Stealth;Atmospheric;Third-Person Shooter;Action;Cinematic;Immersive;Crime;Third Person;Shooter,1
+17.99,40,Action,Souls-like;3D Platformer;Funny;Action RPG;Cartoony;Action-Adventure;Atmospheric;Third Person;Nonlinear;Dark Humor,0
+9.99,0,Action,Action Roguelike;Online Co-Op;Bullet Hell;Roguelite;Co-op;Roguelike;Multiplayer;Magic;Action;Top-Down Shooter,0
+59.99,0,Adventure,Choices Matter;Horror;Adventure;Multiple Endings;Choose Your Own Adventure;Singleplayer;Exploration;Interactive Fiction;Atmospheric;Story Rich,0
+2.69,10,Action,Early Access;Magic;PvP;Dark Fantasy;Action;Medieval;First-Person;Casual;Combat;Action RPG,1
+7.99,0,Casual,Idler;Clicker;Casual;Pixel Graphics;Horror;Puzzle;Resource Management;Dungeon Crawler;Simulation;PvE,0
+6.79,66,Action,Survival Horror;World War I;Horror;Pixel Graphics;Atmospheric;Isometric;Top-Down;Inventory Management;Psychological Horror;Historical,0
+17.99,40,Simulation,Strategy;Automation;Base Building;Programming;Sandbox;City Builder;RTS;Sci-fi;Simulation;Multiplayer,0
+69.99,0,Action,Open World;RPG;Action RPG;Fantasy;Singleplayer;Action;Adventure;Dragons;Character Customization;Magic,1
+7.49,75,Adventure,Local Multiplayer;Turn-Based Tactics;Tactical;4X;Turn-Based Strategy;Turn-Based Combat;Fantasy;Strategy RPG;Pixel Graphics;Strategy,0
+9.99,0,Simulation,Early Access;Flight;Building;Physics;Sandbox;Transportation;Exploration;Crafting;Open World;Jet,0
+7.99,60,Action,FPS;Fast-Paced;Boomer Shooter;Arcade;Action;Violent;Shooter;First-Person;Gore;Singleplayer,0
+17.99,10,Action,Adventure;Puzzle Platformer;Casual;Cute;Cozy;Emotional;Cinematic;Story Rich;Anime;Platformer,0
+9.99,0,Adventure,RPG;Survival Horror;Horror;Pixel Graphics;Lovecraftian;Turn-Based Combat;Adventure;RPGMaker;2D;Atmospheric,0
+17.99,10,Action,Base Building;Tower Defense;Survival;Crafting;Strategy;Resource Management;Building;Action RPG;Exploration;Adventure,0
+14.99,50,Indie,City Builder;Strategy;Survival;Building;Colony Sim;Post-apocalyptic;Realistic;Simulation;Base Building;Top-Down,0
+29.99,0,Action,Beat 'em up;Arcade;Pixel Graphics;Superhero;Co-op;Side Scroller;Retro;Action-Adventure;Action;Comic Book,0
+24.99,0,Action,Tactical;Top-Down;Real Time Tactics;Real-Time with Pause;Military;Action;Moddable;Strategy;Indie;Co-op,0
+11.99,40,Action,Online Co-Op;Action Roguelike;Third-Person Shooter;Fantasy;Magic;3D;Roguelite;Action;Roguelike;Multiplayer,0

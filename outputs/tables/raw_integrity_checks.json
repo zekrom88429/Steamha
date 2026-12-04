@@ -1,0 +1,13 @@
+{
+  "raw_shape": [
+    1000,
+    12
+  ],
+  "fully_duplicated_rows": 0,
+  "duplicated_appids": 0,
+  "duplicated_names": 0,
+  "steam_deck_all_unknown": true,
+  "estimated_owners_equals_30x_total_reviews": true,
+  "owner_identity_mismatch_rows": 0,
+  "owner_identity_max_abs_difference": 0
+}

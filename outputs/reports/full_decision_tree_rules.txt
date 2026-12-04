@@ -1,0 +1,28 @@
+|--- Price (USD) <= 30.74
+|   |--- Discount (%) <= 5.00
+|   |   |--- Action genre <= 0.50
+|   |   |   |--- Price (USD) <= 15.49
+|   |   |   |   |--- class: 0
+|   |   |   |--- Price (USD) >  15.49
+|   |   |   |   |--- class: 0
+|   |   |--- Action genre >  0.50
+|   |   |   |--- Price (USD) <= 20.99
+|   |   |   |   |--- class: 1
+|   |   |   |--- Price (USD) >  20.99
+|   |   |   |   |--- class: 1
+|   |--- Discount (%) >  5.00
+|   |   |--- Price (USD) <= 19.64
+|   |   |   |--- Price (USD) <= 9.34
+|   |   |   |   |--- class: 0
+|   |   |   |--- Price (USD) >  9.34
+|   |   |   |   |--- class: 0
+|   |   |--- Price (USD) >  19.64
+|   |   |   |--- class: 0
+|--- Price (USD) >  30.74
+|   |--- Action genre <= 0.50
+|   |   |--- class: 1
+|   |--- Action genre >  0.50
+|   |   |--- Price (USD) <= 54.99
+|   |   |   |--- class: 1
+|   |   |--- Price (USD) >  54.99
+|   |   |   |--- class: 1

@@ -1,0 +1,16 @@
+column,feature_role,use_in_classifier,reason
+AppID,Identifier,No,Unique row identifier; no generalisable predictive signal.
+Name,Identifier / text,No,Game title; not a causal or generalisable feature.
+Release_Date,Date,No,Used only to define the study cohort and release year.
+Release_Year,Date-derived cohort variable,No,Target is defined within year; excluded to avoid cohort shortcut.
+Primary_Genre,Categorical,Yes,Use one-hot encoding in the modelling step.
+All_Tags,Multi-label text,Derive later,Parse into Top-10 binary tag indicators before modelling.
+Price_USD,Numerical,Yes,Use raw price for Decision Tree and log1p price for KNN.
+Discount_Pct,Numerical,Yes,Snapshot promotional signal; never interpret causally.
+Review_Score_Pct,Post-release outcome,No,Measured after release; leakage for an attention classifier.
+Total_Reviews,Target source,No,Directly used to construct HighAttention; leakage.
+Steam_Deck_Status,Constant,No,All values are 'Unknown'; zero variance.
+Estimated_Owners,Derived proxy,No,Exactly 30 x Total_Reviews; target leakage and not independent sales.
+24h_Peak_Players,Post-release outcome,No,Measured after release and mostly zero; leakage.
+Attention_Threshold_66_7,Target-derived threshold,No,Derived from Total_Reviews; leakage.
+HighAttention,Target,No,"Prediction target, never a model input."

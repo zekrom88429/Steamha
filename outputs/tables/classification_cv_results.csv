@@ -1,0 +1,4 @@
+model,cv_strategy,selection_metric,best_params,best_cv_f1_mean,best_cv_f1_std
+Dummy baseline,No tuning,Majority-class baseline,{},,
+Decision Tree,5-fold stratified CV on training set,F1 (positive class = HighAttention),"{""model__max_depth"": 4, ""model__min_samples_leaf"": 20}",0.5506454604440647,0.044924814762528596
+KNN,5-fold stratified CV on training set,F1 (positive class = HighAttention),"{""model__n_neighbors"": 7}",0.44198435399529795,0.06179745978511816

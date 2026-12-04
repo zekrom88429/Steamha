@@ -1,0 +1,10 @@
+figure_file,width_px,height_px,size_kb
+fig_step3_01_cleaning_pipeline.png,3062,1501,244.6
+fig_step3_02_target_thresholds_distributions.png,2964,1463,261.8
+fig_step3_03_price_and_tag_attention.png,3204,1572,270.5
+fig_step3_04_kmeans_profiles_attention.png,3428,1798,345.2
+fig_step3_05_model_metrics.png,3159,1504,185.7
+fig_step3_06_decision_tree_confusion_matrix.png,1674,1437,115.3
+fig_step3_07_simplified_tree_rules.png,2970,1546,180.3
+fig_step3_08_apriori_high_lift_rules.png,2449,1628,208.9
+fig_step3_09_apriori_threshold_sensitivity.png,2436,1282,143.2

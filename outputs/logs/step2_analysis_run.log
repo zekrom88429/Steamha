@@ -1,0 +1,183 @@
+
+==================================================================================
+0. LOAD FROZEN ANALYSIS COHORT
+==================================================================================
+Analysis rows: 377
+HighAttention: 126 (33.4%)
+LowerAttention: 251 (66.6%)
+Top-10 tags: Action, Singleplayer, Multiplayer, Adventure, Simulation, RPG, Exploration, Open World, Online Co-Op, First-Person
+K-Means uses only tag/genre features; HighAttention is NOT an input.
+
+==================================================================================
+1. EDA: PRICE BANDS AND TOP-10 TAGS
+==================================================================================
+
+Price-band attention rates (baseline = 33.4%):
+Price_Band  n_games  high_attention_n  high_attention_share  delta_vs_baseline  overall_baseline
+      <$10       64                21                  32.8               -0.6              33.4
+ $10-19.99      113                19                  16.8              -16.6              33.4
+ $20-29.99       88                27                  30.7               -2.7              33.4
+ $30-39.99       39                21                  53.8               20.4              33.4
+      $40+       73                38                  52.1               18.6              33.4
+
+Top-10 tag attention rates, sorted by rate (baseline = 33.4%):
+ tag_frequency_rank          tag  n_games  high_attention_n  high_attention_share  delta_vs_baseline  lift_vs_baseline  overall_baseline
+                 10 First-Person       69                34                  49.3               15.9              1.47              33.4
+                  8   Open World       78                37                  47.4               14.0              1.42              33.4
+                  3  Multiplayer      118                55                  46.6               13.2              1.39              33.4
+                  1       Action      121                50                  41.3                7.9              1.24              33.4
+                  9 Online Co-Op       71                29                  40.8                7.4              1.22              33.4
+                  2 Singleplayer      119                43                  36.1                2.7              1.08              33.4
+                  6          RPG       81                29                  35.8                2.4              1.07              33.4
+                  4    Adventure       99                33                  33.3               -0.1              1.00              33.4
+                  7  Exploration       80                22                  27.5               -5.9              0.82              33.4
+                  5   Simulation       91                24                  26.4               -7.0              0.79              33.4
+
+==================================================================================
+2. K-MEANS CLUSTERING (CONTENT ONLY)
+==================================================================================
+
+K-Means diagnostics:
+ k  inertia_sse  silhouette
+ 2     783.5132      0.1710
+ 3     719.5136      0.1564
+ 4     662.4219      0.1515
+ 5     625.3797      0.1547
+ 6     591.5931      0.1586
+
+Chosen k = 4: selected for interpretability and usable segment sizes, not because silhouette is maximised at k=4.
+
+Four-cluster profiles:
+ cluster                   cluster_name  n_games  high_attention_n  high_attention_share  delta_vs_baseline  median_price_usd  median_review_score_pct dominant_genre                                              dominant_tags
+       0       RPG / strategy / builder       99                21                  21.2              -12.2             19.99                     88.0      Adventure        RPG, Strategy, Singleplayer, Fantasy, Base Building
+       1       Multiplayer co-op action       86                45                  52.3               18.9             24.99                     84.0         Action       Multiplayer, Online Co-Op, Co-op, Action, Open World
+       2 Single-player action-adventure      116                43                  37.1                3.6             24.99                     86.0         Action     Action, Adventure, Singleplayer, Action-Adventure, RPG
+       3 Simulation & casual management       76                17                  22.4              -11.1             19.99                     83.0     Simulation Simulation, Sandbox, Singleplayer, Management, Multiplayer
+
+==================================================================================
+3. DECISION TREE VS KNN
+==================================================================================
+Train: 301 rows (101 high, 200 lower)
+Test : 76 rows (25 high, 51 lower)
+Fixed classification threshold: 0.50 (never tuned on test)
+
+Training-only model selection:
+         model                          cv_strategy                    selection_metric                                            best_params  best_cv_f1_mean  best_cv_f1_std
+Dummy baseline                            No tuning             Majority-class baseline                                                     {}              NaN             NaN
+ Decision Tree 5-fold stratified CV on training set F1 (positive class = HighAttention) {"model__max_depth": 4, "model__min_samples_leaf": 20}         0.550645        0.044925
+           KNN 5-fold stratified CV on training set F1 (positive class = HighAttention)                              {"model__n_neighbors": 7}         0.441984        0.061797
+
+Held-out test metrics (threshold fixed at 0.50):
+         model  accuracy  precision  recall   f1  roc_auc_supplemental  threshold  tn  fp  fn  tp
+Dummy baseline      67.1        0.0     0.0  0.0                 0.500        0.5  51   0  25   0
+ Decision Tree      65.8       48.5    64.0 55.2                 0.700        0.5  34  17   9  16
+           KNN      72.4       62.5    40.0 48.8                 0.792        0.5  45   6  15  10
+
+Confusion matrices (rows = actual, columns = predicted):
+
+Dummy baseline:
+predicted_label  LowerAttention  HighAttention
+actual_label                                  
+LowerAttention               51              0
+HighAttention                25              0
+
+Decision Tree:
+predicted_label  LowerAttention  HighAttention
+actual_label                                  
+LowerAttention               34             17
+HighAttention                 9             16
+
+KNN:
+predicted_label  LowerAttention  HighAttention
+actual_label                                  
+LowerAttention               45              6
+HighAttention                15             10
+
+Decision Tree rules:
+|--- num__Price_USD <= 30.74
+|   |--- num__Discount_Pct <= 5.00
+|   |   |--- cat__Primary_Genre_Action <= 0.50
+|   |   |   |--- num__Price_USD <= 15.49
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__Price_USD >  15.49
+|   |   |   |   |--- class: 0
+|   |   |--- cat__Primary_Genre_Action >  0.50
+|   |   |   |--- num__Price_USD <= 20.99
+|   |   |   |   |--- class: 1
+|   |   |   |--- num__Price_USD >  20.99
+|   |   |   |   |--- class: 1
+|   |--- num__Discount_Pct >  5.00
+|   |   |--- num__Price_USD <= 19.64
+|   |   |   |--- num__Price_USD <= 9.34
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__Price_USD >  9.34
+|   |   |   |   |--- class: 0
+|   |   |--- num__Price_USD >  19.64
+|   |   |   |--- class: 0
+|--- num__Price_USD >  30.74
+|   |--- cat__Primary_Genre_Action <= 0.50
+|   |   |--- class: 1
+|   |--- cat__Primary_Genre_Action >  0.50
+|   |   |--- num__Price_USD <= 54.99
+|   |   |   |--- class: 1
+|   |   |--- num__Price_USD >  54.99
+|   |   |   |--- class: 1
+
+
+==================================================================================
+4. APRIORI ASSOCIATION RULES
+==================================================================================
+
+Threshold sensitivity:
+ min_support  min_confidence  lift_cutoff  max_len  frequent_itemsets  rules_before_lift_filter  rules_after_lift_filter
+        0.03             0.5          1.2        2                350                       115                      103
+        0.05             0.5          1.2        2                166                        60                       53
+        0.08             0.5          1.2        2                 70                        24                       19
+
+Representative rules at min_support = 0.05:
+                     rule    antecedent    consequent  support  confidence  lift
+           Shooter -> FPS       Shooter           FPS      5.3        69.0  8.97
+           FPS -> Shooter           FPS       Shooter      5.3        69.0  8.97
+   Roguelike -> Roguelite     Roguelike     Roguelite      5.8        68.8  8.10
+   Roguelite -> Roguelike     Roguelite     Roguelike      5.8        68.8  8.10
+   Genre=Casual -> Casual  Genre=Casual        Casual      6.4        77.4  5.96
+Base Building -> Crafting Base Building      Crafting      7.2        51.9  4.77
+Crafting -> Base Building      Crafting Base Building      7.2        65.9  4.77
+              JRPG -> RPG          JRPG           RPG      6.1        95.8  4.46
+ City Builder -> Strategy  City Builder      Strategy      5.0        79.2  4.45
+     Crafting -> Survival      Crafting      Survival      6.1        56.1  4.41
+
+Interpretation: these are co-occurrence rules, not causal effects. Symmetric pairs such as FPS -> Shooter and Shooter -> FPS are expected.
+
+==================================================================================
+5. THREE NEW-GAME DECISION CASES
+==================================================================================
+
+Case feature mapping audit:
+case_id                                                                  key_tags                               encoded_top10_tags                          tags_not_used_by_model
+      A         Multiplayer; Co-op; Survival; Crafting; Open World; Base Building                          Multiplayer; Open World        Co-op; Survival; Crafting; Base Building
+      B  Singleplayer; Action; Adventure; Action RPG; Story Rich; Open World; RPG Action; Singleplayer; Adventure; RPG; Open World                          Action RPG; Story Rich
+      C Simulation; Management; Strategy; Singleplayer; Sandbox; Building; Casual                         Singleplayer; Simulation Management; Strategy; Sandbox; Building; Casual
+
+Decision-tree scores and nearest clusters:
+case_id                    case_name  decision_tree_probability predicted_label  nearest_cluster                   cluster_name  cluster_distance  cluster_historical_high_attention_share
+      A      Co-op survival crafting                      0.419  LowerAttention                1       Multiplayer co-op action             1.128                                     52.3
+      B Premium cinematic action RPG                      0.832   HighAttention                2 Single-player action-adventure             1.378                                     37.1
+      C   Cozy management simulation                      0.331  LowerAttention                3 Simulation & casual management             1.081                                     22.4
+
+==================================================================================
+6. SAVE SUMMARY
+==================================================================================
+Saved report summary: /Users/lindaiyu/Desktop/steam/outputs/reports/step2_analysis_summary.md
+Core outputs saved under outputs/tables, outputs/figures and outputs/reports.
+
+==================================================================================
+FINAL CHECK
+==================================================================================
+EDA price bands: 5
+EDA tags: 10
+K-Means: k=2..6 diagnostics, k=4 profiles
+Classification: 3 models, 76 test cases
+Apriori: 3 support thresholds, 10 representative rules
+New cases: 3
+Analysis completed successfully.

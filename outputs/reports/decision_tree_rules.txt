@@ -1,0 +1,28 @@
+|--- num__Price_USD <= 30.74
+|   |--- num__Discount_Pct <= 5.00
+|   |   |--- cat__Primary_Genre_Action <= 0.50
+|   |   |   |--- num__Price_USD <= 15.49
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__Price_USD >  15.49
+|   |   |   |   |--- class: 0
+|   |   |--- cat__Primary_Genre_Action >  0.50
+|   |   |   |--- num__Price_USD <= 20.99
+|   |   |   |   |--- class: 1
+|   |   |   |--- num__Price_USD >  20.99
+|   |   |   |   |--- class: 1
+|   |--- num__Discount_Pct >  5.00
+|   |   |--- num__Price_USD <= 19.64
+|   |   |   |--- num__Price_USD <= 9.34
+|   |   |   |   |--- class: 0
+|   |   |   |--- num__Price_USD >  9.34
+|   |   |   |   |--- class: 0
+|   |   |--- num__Price_USD >  19.64
+|   |   |   |--- class: 0
+|--- num__Price_USD >  30.74
+|   |--- cat__Primary_Genre_Action <= 0.50
+|   |   |--- class: 1
+|   |--- cat__Primary_Genre_Action >  0.50
+|   |   |--- num__Price_USD <= 54.99
+|   |   |   |--- class: 1
+|   |   |--- num__Price_USD >  54.99
+|   |   |   |--- class: 1

@@ -1,0 +1,56 @@
+{
+  "step": "Step 2 - core analysis",
+  "analysis_rows": 377,
+  "baseline_high_attention_share": 0.33421750663129973,
+  "top_10_tags": [
+    "Action",
+    "Singleplayer",
+    "Multiplayer",
+    "Adventure",
+    "Simulation",
+    "RPG",
+    "Exploration",
+    "Open World",
+    "Online Co-Op",
+    "First-Person"
+  ],
+  "cluster_k_selected": 4,
+  "cluster_names": {
+    "0": "RPG / strategy / builder",
+    "1": "Multiplayer co-op action",
+    "2": "Single-player action-adventure",
+    "3": "Simulation & casual management"
+  },
+  "classification": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv": "5-fold stratified CV on training data only",
+    "selection_metric": "F1",
+    "decision_threshold": 0.5,
+    "models": [
+      "Dummy baseline",
+      "Decision Tree",
+      "KNN"
+    ]
+  },
+  "apriori": {
+    "min_support_values": [
+      0.03,
+      0.05,
+      0.08
+    ],
+    "min_confidence": 0.5,
+    "lift_cutoff": 1.2,
+    "max_len": 2,
+    "includes_genre_items": true
+  },
+  "excluded_methods": [
+    "SVM",
+    "Random Forest",
+    "nested CV",
+    "repeated CV",
+    "PR-AUC",
+    "Ward clustering",
+    "PCA"
+  ]
+}

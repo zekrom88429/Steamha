@@ -1,0 +1,58 @@
+[PASS] Figure 3.1 exists: fig_step3_01_cleaning_pipeline.png
+[PASS] Figure 3.1 is a high-resolution PNG: 3062x1501
+[PASS] Figure 3.1 appears once in crosswalk: 1
+[PASS] Figure 3.1 crosswalk retains key number: 1,000 -> 998 -> 431 -> 426 -> 389 -> 377
+[PASS] Figure 3.1 referenced in Markdown crosswalk: 
+[PASS] Figure 3.2 exists: fig_step3_02_target_thresholds_distributions.png
+[PASS] Figure 3.2 is a high-resolution PNG: 2964x1463
+[PASS] Figure 3.2 appears once in crosswalk: 1
+[PASS] Figure 3.2 crosswalk retains key number: 126 HighAttention / 251 LowerAttention
+[PASS] Figure 3.2 referenced in Markdown crosswalk: 
+[PASS] Figure 3.3 exists: fig_step3_03_price_and_tag_attention.png
+[PASS] Figure 3.3 is a high-resolution PNG: 3204x1572
+[PASS] Figure 3.3 appears once in crosswalk: 1
+[PASS] Figure 3.3 crosswalk retains key number: baseline=33.4%
+[PASS] Figure 3.3 referenced in Markdown crosswalk: 
+[PASS] Figure 3.4 exists: fig_step3_04_kmeans_profiles_attention.png
+[PASS] Figure 3.4 is a high-resolution PNG: 3428x1798
+[PASS] Figure 3.4 appears once in crosswalk: 1
+[PASS] Figure 3.4 crosswalk retains key number: C1 Multiplayer co-op action
+[PASS] Figure 3.4 referenced in Markdown crosswalk: 
+[PASS] Figure 3.5 exists: fig_step3_05_model_metrics.png
+[PASS] Figure 3.5 is a high-resolution PNG: 3159x1504
+[PASS] Figure 3.5 appears once in crosswalk: 1
+[PASS] Figure 3.5 crosswalk retains key number: Decision Tree: Acc 65.8%
+[PASS] Figure 3.5 referenced in Markdown crosswalk: 
+[PASS] Figure 3.6 exists: fig_step3_06_decision_tree_confusion_matrix.png
+[PASS] Figure 3.6 is a high-resolution PNG: 1674x1437
+[PASS] Figure 3.6 appears once in crosswalk: 1
+[PASS] Figure 3.6 crosswalk retains key number: TN=34, FP=17, FN=9, TP=16
+[PASS] Figure 3.6 referenced in Markdown crosswalk: 
+[PASS] Figure 3.7 exists: fig_step3_07_simplified_tree_rules.png
+[PASS] Figure 3.7 is a high-resolution PNG: 2970x1546
+[PASS] Figure 3.7 appears once in crosswalk: 1
+[PASS] Figure 3.7 crosswalk retains key number: Price > $30.74
+[PASS] Figure 3.7 referenced in Markdown crosswalk: 
+[PASS] Figure 3.8 exists: fig_step3_08_apriori_high_lift_rules.png
+[PASS] Figure 3.8 is a high-resolution PNG: 2449x1628
+[PASS] Figure 3.8 appears once in crosswalk: 1
+[PASS] Figure 3.8 crosswalk retains key number: Shooter -> FPS
+[PASS] Figure 3.8 referenced in Markdown crosswalk: 
+[PASS] Figure 3.9 exists: fig_step3_09_apriori_threshold_sensitivity.png
+[PASS] Figure 3.9 is a high-resolution PNG: 2436x1282
+[PASS] Figure 3.9 appears once in crosswalk: 1
+[PASS] Figure 3.9 crosswalk retains key number: 350 itemsets, 103 rules
+[PASS] Figure 3.9 referenced in Markdown crosswalk: 
+[PASS] crosswalk has exactly nine figures: 9
+[PASS] crosswalk source tables populated: 
+[PASS] all figure files are non-trivial: 
+[PASS] DT values match source table: 
+[PASS] KNN values match source table: 
+[PASS] 2024 threshold in crosswalk matches source: 
+[PASS] 2025 threshold in crosswalk matches source: 
+[PASS] 2026 threshold in crosswalk matches source: 
+[PASS] Apriori 0.03 counts match: 
+[PASS] Apriori 0.05 counts match: 
+[PASS] Apriori 0.08 counts match: 
+
+Overall: ALL CHECKS PASSED

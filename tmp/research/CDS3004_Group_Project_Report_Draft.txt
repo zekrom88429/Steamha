@@ -1,0 +1,182 @@
+CDS3004  DATA MINING  |  GROUP PROJECT
+Steam Paid Game Attention and Positioning Analysis 2024 to 2026
+A three-view data mining study of pricing, tags, market segments and association rules
+Course: CDS3004 Data Mining
+Project type: Group project report draft
+Data snapshot: March 2026
+Prepared: 24 November 2026
+Group members: [Name 1], [Name 2], [Name 3], [Name 4]
+
+Draft for group review. Replace placeholders, verify every claim against the executed notebook, and align the final format with the instructor’s latest requirements before submission.
+Executive Summary
+This project examines 377 paid games released between 2024 and 2026 inside a March 2026 Steam top-1000 snapshot. The central question is whether observable market-positioning signals — price, discount intensity, primary genre and community tags — can distinguish games that attract high review attention. A second question asks what content-based market segments exist. A third asks which genres and tags commonly appear together.
+High attention is defined as the upper third of total review counts within each release-year cohort. This within-year rule avoids comparing a 2024 title that has had more time to accumulate reviews with a 2026 title from the same snapshot. Free-to-play titles and paid titles with zero recorded reviews are kept in the cleaning audit but excluded from modelling because the dataset’s owner estimate is mechanically equal to total reviews multiplied by 30.
+The three analytical views are deliberately complementary. K-Means and Ward clustering describe content positioning, Decision Tree, KNN and SVM test whether those signals can rank high-attention games, and Apriori identifies tag and genre bundles. The best cross-validated classifier is an SVM with a mean five-fold ROC-AUC of 0.720, although its held-out accuracy is 0.579 at the operating threshold. The evidence therefore supports cautious ranking and scenario testing, not a claim that a game can be predicted to become a hit.
+Main conclusion. The strongest defensible conclusion is that positioning signals contain useful but limited information. The project’s value comes from disciplined data provenance, leakage control, comparison across methods and honest interpretation of weak model accuracy.
+Contents
+1. Problem definition and solution design
+2. Data, cleaning and feature engineering
+3. Exploratory data analysis
+4. Market-positioning clusters
+5. High-attention classification
+6. Association-rule mining
+7. Decision making for new game concepts
+8. Discussion, limitations and ethics
+9. Conclusion and references
+Appendix A. Reproducibility checklist
+Appendix B. AI assistance record
+1. Problem Definition and Solution Design
+1.1 Research context
+Steam game success is multi-dimensional. Price affects accessibility, tags shape discoverability and audience expectations, and genre conventions influence how much players discuss or review a title. A single prediction exercise would hide this structure. The project therefore treats attention as one outcome and positioning as a set of related descriptive patterns.
+The dataset is not a random sample of Steam. It is a top-1000 snapshot of best-selling and most-played titles, with release dates spanning 2006 to 2026. Restricting the analysis to 2024–2026 releases reduces release-era heterogeneity, but it does not remove the original top-title selection. The correct scope statement is therefore “2024–2026 releases within a March 2026 top-1000 Steam snapshot”, not “the top 1000 games released in 2024–2026”.
+1.2 Research questions
+RQ1. Which pricing, discount, genre and tag signals distinguish high-attention paid games?
+RQ2. What content-based market-positioning segments appear among paid games?
+RQ3. Which genres and community tags commonly co-occur, and which combinations have unusually high lift?
+1.3 Constraints and alternative solutions
+The sample is subject to survivor and head-title bias because unsuccessful long-tail games are absent. Price and discount are snapshot values rather than launch values. Review totals are affected by release age, review prompts and genre norms. The 24-hour player peak is zero for many titles, and the owner estimate is not independent of review count.
+Two alternative designs were considered. A single supervised classifier would answer RQ1 but not RQ2 or RQ3, and would reduce the project to model comparison. A continuous sales or ownership regression was rejected because the owner estimate is exactly 30 × total reviews and would create a circular target. The selected design combines classification, clustering and association rules so that the report can connect prediction, structure and content combinations without using unnecessarily advanced methods.
+1.4 Why the design fits the rubric
+The design demonstrates feature selection, feature transformation, visualisation, multiple data mining techniques, cross-validation, held-out evaluation, critical interpretation and decision making on new examples. The modest model performance is reported rather than hidden. This is academically stronger than presenting an artificially high result from leakage.
+2. Data, Cleaning and Feature Engineering
+2.1 Unit of analysis and data audit
+Each row represents one Steam application. The raw file contains 1,000 rows and 12 columns. AppID is an identifier and Name is free text; both are excluded from prediction. Steam_Deck_Status is constant (“Unknown”) in the snapshot and is removed. Review_Score_Pct is retained for descriptive profiles but not used as a classifier input, because it is measured after release and would not be available when evaluating a pre-launch concept.
+Estimated_Owners is excluded from modelling. A data audit shows that Estimated_Owners / Total_Reviews equals exactly 30.0 for every record with a positive review count. The variable therefore adds no independent ownership information and would also leak the target if used as a predictor.
+Table 1. Cleaning and scope-control log
+Seven games have missing tag strings. They are retained, with an empty tag list, so that their pricing and genre information remains available. The single non-standard date value “April 2026” is parsed as month-level evidence; a missing date row cannot be placed in the release cohort and is removed. No duplicate AppIDs are present. A final provenance check finds five paid titles dated after the stated March 2026 snapshot, from April to July 2026. All five have zero reviews and are therefore excluded by the usable-review rule; they are not treated as evidence, but the inconsistency is disclosed rather than hidden.
+2.2 Target construction and class balance
+The target High_Attention equals 1 when a paid game is in the upper third of total reviews within its own release-year cohort. This produces 127 high-attention games out of 377, with similar within-year proportions across 2024, 2025 and 2026. The cut-off is based on rank, not on a single global review threshold.
+Table 2. Within-year attention thresholds
+The three thresholds differ substantially. A global threshold would classify most 2026 games as low attention simply because they have had less exposure time. The cohort rule reduces this age bias, although it cannot eliminate within-year timing differences.
+2.3 Feature roles and transformations
+Log_Price = log(1 + Price_USD) reduces the right skew of price and prevents expensive titles from dominating distance-based models. Discount_Pct measures current promotion intensity. Twelve binary tag indicators are learned from the training set only. Primary genres with fewer than five observations are grouped as Other to avoid unstable one-hot categories. Release year and month are not classifier predictors because the target is already defined within release year.
+Free-to-play games are audited separately. Of 38 free titles, 31 have zero recorded reviews and zero estimated owners, while seven have a non-zero 24-hour player peak. Marvel Rivals is a clear example: it has a large player peak but a zero review count and therefore zero estimated owners. This proves that the review-based ownership proxy cannot be treated as a general player-count measure for all free games.
+Provenance check. The free-to-play audit is a data-quality finding, not a failed analysis. It prevents a mechanically invalid target from entering the model.
+3. Exploratory Data Analysis
+The EDA focuses on the target distribution and the two most interpretable positioning dimensions: price and genre. It is descriptive and does not establish causality.
+Figure 1. Target construction by review volume and release-year cohort. The upper-third class is balanced within each year.
+Figure 1 shows that the high-attention class covers the upper tail of the log review distribution and that the within-year class shares are stable. This supports using a stratified 80/20 split and five-fold stratified cross-validation.
+Figure 2. Raw and log-transformed price distributions.
+The raw price distribution has a long right tail and a large spike at free-to-play. Because free games are excluded from the main model, the modelling sample begins above zero; log transformation still makes the remaining paid-price distribution easier for KNN and SVM distance calculations.
+Figure 3. Observed high-attention shares by price band and primary genre.
+Observed high-attention shares rise from 16.8% in the $10–19.99 band to 53.8% in the $30–39.99 band and 52.1% above $40. The pattern does not imply that raising price causes attention. Higher-priced games may have larger production budgets, stronger marketing, established franchises or different audience expectations. Action titles show the highest genre share at 43.3%, whereas RPG titles in this sample show 10.5%. Genre cells remain small, so these percentages should be read as descriptions.
+4. Market-Positioning Clusters
+4.1 Method
+Clustering uses the 20 most frequent community tags and the primary-genre group. Price, review score and popularity are excluded from the distance calculation so that clusters represent content positioning rather than rediscovering the target. K-Means is tested for k = 2 to 6. Ward hierarchical clustering is then fitted at the chosen k as a structural comparison, and adjusted Rand index (ARI) measures agreement between the two partitions. PCA is used only for a two-dimensional visualization.
+4.2 Cluster selection
+Figure 4. K-Means inertia and silhouette diagnostics for k = 2 to 6.
+Silhouette values are modest and flat, ranging from 0.108 to 0.125. There is no sharp natural optimum, which is expected for binary tag data. k = 4 is selected because it produces four stable, interpretable positioning groups and avoids both the coarse two-group solution and very small segments. The K-Means and Ward partitions have an ARI of 0.404, indicating moderate structural agreement. The clusters are therefore labelled as exploratory personas, not discovered ground truth.
+4.3 Segment profiles
+Table 3. K-Means cluster profiles
+Figure 5. K-Means segments in the first two principal components. Labels report segment size and observed high-attention share.
+The multiplayer co-op segment has the highest observed high-attention share (48.1%), followed by action-adventure single-player (41.4%). Simulation/strategy and story-rich RPG segments are lower at roughly 21%. This is a descriptive comparison across segments with different review norms and audience sizes. It should not be translated directly into a launch strategy without external validation.
+Interpretation. Content tags separate recognisable positioning groups, but the low silhouette means the boundaries overlap. Use the segments as communication and comparison tools, not as deterministic categories.
+5. High-Attention Classification
+5.1 Experimental design
+The paid-game sample is split 80/20 with stratification. All preprocessing is embedded in a scikit-learn Pipeline so that scaling and one-hot encoding are fitted inside each training fold. A five-fold stratified GridSearchCV tunes Decision Tree depth and leaf size, KNN neighbour count and weighting, and SVM C and gamma. ROC-AUC is the model-selection metric. The held-out test set is evaluated only after tuning.
+The final operating threshold for each classifier is selected from out-of-fold training probabilities using Youden’s J, which balances sensitivity and specificity. This threshold is selected without using the test set. The target is imbalanced at roughly one-third positive, so a fixed 0.5 probability cut is not necessarily the best decision rule.
+5.2 Model comparison
+Table 4. Cross-validation and held-out test results
+Figure 6. Held-out metric comparison and ROC curves. The SVM has the highest cross-validated and test ROC-AUC, although its threshold-based accuracy is below the majority baseline.
+The SVM is selected because it has the highest mean cross-validated ROC-AUC (0.720) and the highest held-out ROC-AUC (0.700). Its Youden threshold is 0.270, which raises recall to 0.692 at the cost of precision (0.429) and accuracy (0.579). The high baseline accuracy is misleading: the baseline never identifies a high-attention game and therefore has zero recall and zero F1. For a screening or ranking decision, ROC-AUC and recall are more informative than raw accuracy alone.
+Figure 7. Confusion matrices at the training-derived operating thresholds.
+The confusion matrices make the trade-off visible. The SVM identifies 18 of 26 high-attention test games but also flags 24 lower-attention games. In a real discovery or portfolio review process, this would be acceptable only if the cost of missing a promising title is much higher than the cost of reviewing a false positive. The threshold should be set according to that decision cost, not treated as a universal constant.
+Figure 8. Decision-tree impurity-based feature importance.
+The decision tree assigns its largest importance to discount percentage, followed by Multiplayer, Singleplayer, log price and Action genre. Impurity importance is not a causal effect and can favour variables with many possible split points. It is used here as a readable diagnostic, while the SVM remains the selected ranking model.
+The limited AUC means that price, tags and genre do not determine attention. Marketing spend, streamer coverage, franchise strength, launch timing, quality, localisation and platform promotion are unobserved. The model is best framed as a weak prioritisation tool for comparing concepts under the same information set.
+6. Association-Rule Mining
+Each paid game is converted into a transaction containing its primary genre and community tags. Apriori is run with maximum itemset length 2 for interpretability. Rules are generated at minimum support 0.05 and confidence 0.60, then filtered to lift at least 1.20. Support measures how common a combination is, confidence measures the conditional probability of the consequent, and lift measures how much more often the combination occurs than expected under independence.
+Figure 9. Association-rule support, confidence and lift, with the highest-lift single-item rules.
+Table 5. Selected association rules
+Several high-lift rules are semantic near-duplicates, such as FPS and Shooter, or Roguelike and Roguelite. They confirm that the tag vocabulary is internally consistent but are less useful as strategic insights. The more actionable patterns are cross-category bundles: Crafting with Base Building, City Builder with Strategy, Survival with Open World, and Online Co-Op with Multiplayer. These bundles can help describe audience expectations and store-page positioning, but they do not show that adding a tag causes higher attention.
+7. Decision Making for New Game Concepts
+Three hypothetical paid concepts are passed through the selected SVM and assigned to the nearest K-Means segment. The probability is compared with the training-derived threshold of 0.270. The result is a structured scenario check, not a market forecast.
+Table 6. Scenario predictions and segment assignment
+Concept A receives the strongest model probability and belongs to the segment with the highest observed high-attention share. The signal is consistent, but the absolute probability is still only 0.373. Concept B sits just above the threshold, so the appropriate decision is to treat it as a borderline case that needs stronger evidence from budget, marketing, IP strength and playtesting. Concept C is below the threshold and belongs to a lower-attention segment. If the team wanted to pursue it, the analysis suggests testing a different tag bundle or price position rather than assuming that “cozy” will overcome the segment gap.
+A practical decision rule is to use the classifier to rank concepts, then use the cluster profile and association rules to explain why a concept ranks where it does. A final green-light decision should also require evidence outside the dataset.
+8. Discussion, Limitations and Ethics
+8.1 External validity
+The top-1000 snapshot contains only titles that reached a visible commercial or engagement threshold. It cannot represent the full Steam market and is especially weak for predicting failure among small independent releases. The 2024–2026 restriction improves comparability but reduces the sample to 377 paid games with usable reviews. Any conclusion about “Steam games” should be limited to the observed head-title population.
+8.2 Measurement limitations
+Total reviews are not sales. Review propensity varies by genre, price, age, language and review prompts. The owner estimate is exactly total reviews × 30, so it cannot be used as an independent ownership outcome. The 24-hour peak is a noisy snapshot and is often zero. Review_Score_Pct is a quality signal but is unavailable before launch and is therefore excluded from prediction.
+8.3 Model limitations
+The SVM’s cross-validated AUC is 0.720 and held-out AUC is 0.700. This is useful but not strong enough for automated funding decisions. The 76-game test set is small, so metric uncertainty is material. The cluster silhouette is low, meaning that segment boundaries overlap. The association rules are descriptive and include near-synonymous tags.
+8.4 Ethical and reporting considerations
+The dataset contains public game metadata and no personal information. The Kaggle dataset is licensed CC BY-NC-SA 4.0, so the project should not imply commercial reuse rights. The report avoids causal claims about price, tags or genre. The group should disclose AI assistance according to course policy, retain prompts and verification evidence, and make the final analytical decisions itself. A model that ranks games must not be presented as an objective measure of creative quality or developer merit.
+9. Conclusion
+This project converts a broad question about Steam success into three analysable questions and a reproducible workflow. The most important data finding is that the ownership estimate is not independent of reviews, and that free-to-play review records are mechanically unreliable. The most important modelling finding is that pricing and tag features contain real but limited signal: the SVM ranks high-attention games better than chance, yet its accuracy is below a majority baseline at the selected threshold.
+The project therefore recommends a three-layer use of the results. Use the classifier for relative prioritisation, use the clusters to describe positioning and audience expectations, and use association rules to check whether a concept’s tag bundle is internally coherent. Treat every output as decision support conditioned on the top-title snapshot, not as a forecast of commercial success.
+References
+Carless, S. (2020, August 3). How that game sold on Steam, using the “NB number.” GameDiscoverCo. https://newsletter.gamediscover.co/p/how-that-game-sold-on-steam-using
+Lingnan University. (2025). CDS3004 Data Mining course syllabus and group project rubric. https://www.ln.edu.hk/sds/dai/ds/f/page/105561/CDS3004%20Data%20Mining%20%28Required%29.190825.pdf
+Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. Journal of Machine Learning Research, 12, 2825–2830. https://scikit-learn.org/stable/
+Raschka, S. (2024). Mlxtend: A Python library of useful tools for day-to-day data science tasks. https://rasbt.github.io/mlxtend/
+Waddah Ali. (2026). Top 1000 Steam Games (2024–2026) [Data set]. Kaggle. https://www.kaggle.com/datasets/waddahali/top-1000-steam-games-20242026
+GitHub. (2026). Creating your first repository using GitHub Desktop. https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop
+Appendix A. Reproducibility Checklist
+Raw data are stored in data/raw/steam_games_2026.csv and are never overwritten.
+The executable notebook is notebooks/CDS3004_Group_Project.ipynb.
+The one-command reproduction script is src/run_project.py.
+All tables are in outputs/tables and all figures are in outputs/figures.
+The selected model is saved in outputs/models/best_attention_model.joblib.
+Every split uses random_state = 42.
+Preprocessing is fitted inside the training pipeline, not on the full data.
+Release-year cohort thresholds are exported for auditing.
+The final report uses the executed outputs rather than hand-copied numbers.
+Appendix B. AI Assistance Record
+AI assistance was used for project planning, code generation, debugging, execution checks and drafting support. The group remains responsible for verifying the data, explaining the methods in its own words, checking every reported number against the notebook, and making final decisions about the analysis and presentation. The detailed session record is stored in the project’s agent_logs folder.
+Table B1. Assistance summary
+
+=== TABLE 0 7x4 ===
+Step | Rows before | Rows after | Rows removed or filtered
+Raw file | 1,000 | 1,000 | 0
+Valid release date | 1,000 | 999 | 1
+Release year 2024–2026 | 999 | 432 | 567
+Duplicate AppID removal | 432 | 432 | 0
+Paid-game sample | 432 | 394 | 38
+Paid games with usable review count | 394 | 377 | 17
+
+=== TABLE 1 4x4 ===
+Release year | Paid games | High-attention games | 66.7th percentile reviews
+2024 | 110 | 37 | 26,503.7
+2025 | 181 | 61 | 15,399.0
+2026 | 86 | 29 | 2,741.7
+
+=== TABLE 2 5x6 ===
+Segment | n | High attention | Median price | Median score | Dominant content
+Simulation & strategy | 107 | 21.5% | $19.99 | 86% | Simulation, Strategy, Singleplayer, Sandbox
+Action-adventure single-player | 128 | 41.4% | $26.79 | 85% | Action, Adventure, Singleplayer, RPG
+Story-rich RPG | 63 | 20.6% | $24.99 | 87% | RPG, Story Rich, Exploration, Singleplayer
+Multiplayer co-op | 79 | 48.1% | $23.99 | 84% | Multiplayer, Online Co-Op, Co-op, Open World
+
+=== TABLE 3 5x8 ===
+Model | CV ROC-AUC | Threshold | Accuracy | Precision | Recall | F1 | Test AUC
+Majority baseline | 0.500 | 0.500 | 0.658 | 0.000 | 0.000 | 0.000 | 0.500
+Decision Tree | 0.699 ± 0.081 | 0.444 | 0.658 | 0.500 | 0.692 | 0.581 | 0.659
+KNN | 0.705 ± 0.083 | 0.377 | 0.671 | 0.519 | 0.538 | 0.528 | 0.652
+SVM | 0.720 ± 0.084 | 0.270 | 0.579 | 0.429 | 0.692 | 0.529 | 0.700
+
+=== TABLE 4 9x4 ===
+Rule | Support | Confidence | Lift
+FPS → Shooter | 0.053 | 0.690 | 8.97
+Roguelite → Roguelike | 0.058 | 0.688 | 8.10
+Casual genre → Casual tag | 0.064 | 0.774 | 5.96
+Crafting → Base Building | 0.072 | 0.659 | 4.77
+JRPG → RPG | 0.061 | 0.958 | 4.46
+City Builder → Strategy | 0.050 | 0.792 | 4.45
+Survival → Open World | 0.077 | 0.604 | 2.92
+Online Co-Op → Multiplayer | 0.141 | 0.746 | 2.38
+
+=== TABLE 5 4x6 ===
+Concept | Price | Predicted probability | Decision | Nearest segment | Segment historical rate
+A. Co-op sci-fi action | $29.99 | 0.373 | High attention | Multiplayer co-op | 48.1%
+B. Premium single-player action-adventure | $59.99 | 0.275 | High attention | Action-adventure single-player | 41.4%
+C. Cozy management simulation | $19.99 | 0.223 | Lower attention | Simulation & strategy | 21.5%
+
+=== TABLE 6 6x3 ===
+Task | AI contribution | Human verification required
+Scope and rubric alignment | Suggested a three-question design and rubric mapping | Confirm against the instructor’s latest brief
+Data audit | Identified constant fields, missing tags and the 30× owner proxy | Re-run the audit and inspect the raw file
+Methods | Implemented clustering, classification and Apriori | Explain each method and check parameter choices
+Interpretation | Drafted evidence-based findings and limitations | Rewrite in group voice and verify claims
+Reporting | Generated draft figures, tables and report | Inspect every page and replace placeholders

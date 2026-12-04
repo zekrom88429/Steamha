@@ -1,0 +1,41 @@
+[PASS] cohort remains 377 rows: 377
+[PASS] baseline target remains 126/251: 
+[PASS] EDA has five price bands: 5
+[PASS] price-band sample counts sum to 377: 377
+[PASS] EDA has ten tags: 10
+[PASS] tag sample sizes are non-zero: 
+[PASS] K-Means tests k=2..6: [2, 3, 4, 5, 6]
+[PASS] K-Means diagnostics have inertia and silhouette: 
+[PASS] K-Means has four profile rows: 4
+[PASS] K-Means clusters cover all 377 games: 377
+[PASS] K-Means cluster high counts sum to 126: 126
+[PASS] cluster names are distinct: 
+[PASS] cluster assignment table has 377 rows: 377
+[PASS] HighAttention is not a cluster feature: target retained only as evaluation metadata
+[PASS] classification has Dummy, DT and KNN: ['Decision Tree', 'Dummy baseline', 'KNN']
+[PASS] CV tuned exactly DT and KNN: 
+[PASS] test set has 76 rows: 76
+[PASS] test set has 25 high-attention cases: 25
+[PASS] fixed threshold is 0.5: 
+[PASS] confusion matrix counts sum to 76 per model: {'Decision Tree': 76, 'Dummy baseline': 76, 'KNN': 76}
+[PASS] all required test metrics present: 
+[PASS] Apriori tests support 0.03/0.05/0.08: [0.03, 0.05, 0.08]
+[PASS] Apriori confidence fixed at 0.5: 
+[PASS] Apriori lift cutoff fixed at 1.2: 
+[PASS] Apriori max_len fixed at 2: 
+[PASS] Apriori representative rules available: 10
+[PASS] all representative rules exceed lift 1.2: 
+[PASS] all representative rules meet confidence 0.5: 
+[PASS] three decision cases are present: ['A', 'B', 'C']
+[PASS] all cases have a tree probability: 
+[PASS] all cases have a nearest cluster: 
+[PASS] all cases have historical cluster share: 
+[PASS] case A is a lower-attention prediction: 
+[PASS] case B is a high-attention prediction: 
+[PASS] case C is a lower-attention prediction: 
+[PASS] case tag mapping audit has three rows: 3
+[PASS] all nine expected figures exist: []
+[PASS] step-2 report summary exists: 
+[PASS] decision tree rules exported: 
+
+Overall: ALL CHECKS PASSED

@@ -1,0 +1,170 @@
+
+==============================================================================
+1. RAW DATA AUDIT
+==============================================================================
+Raw file: steam_games_2026.csv
+Raw shape: 1,000 rows x 12 columns
+Columns: AppID, Name, Release_Date, Primary_Genre, All_Tags, Price_USD, Discount_Pct, Review_Score_Pct, Total_Reviews, Steam_Deck_Status, Estimated_Owners, 24h_Peak_Players
+
+Missing-value statistics:
+           column   dtype  non_missing_n  missing_n  missing_pct  unique_values
+            AppID   int64           1000          0          0.0           1000
+             Name     str           1000          0          0.0           1000
+     Release_Date     str            999          1          0.1            744
+    Primary_Genre     str           1000          0          0.0             12
+         All_Tags     str            986         14          1.4            958
+        Price_USD float64           1000          0          0.0             99
+     Discount_Pct   int64           1000          0          0.0             32
+ Review_Score_Pct   int64           1000          0          0.0             71
+    Total_Reviews   int64           1000          0          0.0            892
+Steam_Deck_Status     str           1000          0          0.0              1
+ Estimated_Owners   int64           1000          0          0.0            892
+ 24h_Peak_Players   int64           1000          0          0.0            617
+
+Duplicate checks:
+  Fully duplicated rows : 0
+  Duplicated AppIDs     : 0
+  Duplicated game names : 0
+
+Steam_Deck_Status distribution:
+Steam_Deck_Status
+Unknown    1000
+  All values equal 'Unknown': True
+
+Owner-proxy validation:
+  Estimated_Owners == 30 x Total_Reviews: True
+  Mismatching rows: 0
+  Maximum absolute difference: 0
+
+==============================================================================
+2. SEQUENTIAL CLEANING: 1,000 -> 377
+==============================================================================
+Invalid/unusable release dates removed: 2
+ AppID                             Name Release_Date                                             reason
+242050 Assassin’s Creed® IV Black Flag™          NaN                               Missing release date
+590830                            s&box   April 2026 Release date is not an exact ISO date (YYYY-MM-DD)
+
+Cleaning ledger:
+                     step  rows_before  rows_after  removed                                                            reason  expected_rows_after check
+               0. Raw CSV         1000        1000        0                          Loaded raw snapshot without modification                 1000  PASS
+   1. Usable release date         1000         998        2                Remove 1 missing date and 1 ambiguous non-ISO date                  998  PASS
+2. Release year 2024-2026          998         431      567                        Keep games released in 2024, 2025, or 2026                  431  PASS
+3. Released by 2026-03-31          431         426        5 Remove future-dated / pre-order records after the snapshot cutoff                  426  PASS
+            4. Paid games          426         389       37   Keep paid games only; free-to-play games are audited separately                  389  PASS
+   5. Valid review volume          389         377       12                     Remove paid games with no usable review count                  377  PASS
+
+Removed-row counts by stage:
+cleaning_stage
+1. Usable release date              2
+2. Release year 2024-2026         567
+3. Released by snapshot cutoff      5
+4. Paid games                      37
+5. Valid review volume             12
+
+==============================================================================
+3. FREE-TO-PLAY AUDIT
+==============================================================================
+                               metric  value
+                   Free-to-play games     37
+         Free games with zero reviews     30
+Free games with zero estimated owners     30
+    Free games with positive 24h peak      7
+
+Highest 24h-peak free games (illustrating incomplete review coverage):
+                 Name  Release_Year  Total_Reviews  Review_Score_Pct  24h_Peak_Players
+        Marvel Rivals          2024              0                68            106611
+               IdleOn          2025              0                53             11081
+                Palia          2024              0                85              5140
+              SMITE 2          2024           7764                56              4975
+             Enlisted          2024            253                80              2569
+          Predecessor          2024           8411                63              1816
+ONE PIECE Bounty Rush          2024              0                71              1469
+ RAID: Shadow Legends          2024              0                58                 0
+Interpretation: 30/37 free games have zero recorded reviews, so free games are audited separately and excluded from the paid-game classification cohort.
+
+==============================================================================
+4. FUTURE-DATE AUDIT
+==============================================================================
+Records after snapshot cutoff 2026-03-31: 5
+  AppID                                     Name Release_Date  days_after_cutoff  Price_USD  Total_Reviews
+2483190                          Forza Horizon 6   2026-05-18                 48      69.99              0
+2244210                        Echoes of Aincrad   2026-07-09                100      69.99              0
+3357650                                 PRAGMATA   2026-04-16                 16      59.99              0
+2215200 LEGO® Batman™: Legacy of the Dark Knight   2026-05-29                 59      69.99              0
+3768760                          007 First Light   2026-05-27                 57      69.99              0
+Note: 's&box' has 'April 2026' as its raw release date. It is removed earlier as an unusable non-ISO date, so it is not among these five exact future dates.
+
+==============================================================================
+5. PAID ZERO-REVIEW AUDIT
+==============================================================================
+Paid records removed for no usable review count: 12
+  AppID                                  Name Release_Date  Price_USD  Review_Score_Pct  Total_Reviews
+3949290                   Ys X: Proud Nordics   2026-02-20      69.99                73              0
+2832310                                ITER-8   2026-03-09       9.74                78              0
+2886620                           Hive Blight   2026-03-09       9.99                95              0
+3179050                        Piece by Piece   2026-03-11       9.59                94              0
+2867470                      Collector's Cove   2026-03-12      17.99                88              0
+4045750           Out of the Park Baseball 27   2026-03-13      44.99                60              0
+1385290                           Pizza Slice   2026-03-13      11.99                73              0
+1451050                     Sherman Commander   2026-03-14      26.99                58              0
+3321460                        Crimson Desert   2026-03-19      69.99                 0              0
+3280350       DEATH STRANDING 2: ON THE BEACH   2026-03-19      69.99                 0              0
+2624870              Life is Strange: Reunion   2026-03-26      39.99                 0              0
+3500390 Mega Man Star Force Legacy Collection   2026-03-26      39.99                 0              0
+
+==============================================================================
+6. TARGET CONSTRUCTION: HighAttention
+==============================================================================
+Definition: HighAttention = 1 when Total_Reviews is strictly greater than the 66.7th percentile of Total_Reviews within the same Release_Year.
+
+Per-year thresholds and class counts:
+ release_year  n_games  threshold_66_7  HighAttention_n  LowerAttention_n  HighAttention_share  min_reviews_in_HighAttention  max_reviews_in_LowerAttention
+         2024      110        26503.67               37                73               0.3364                         27610                          24291
+         2025      181        15399.00               60               121               0.3315                         15590                          15399
+         2026       86         2741.67               29                57               0.3372                          2759                           2707
+
+Overall class balance:
+         class  HighAttention   n  share
+LowerAttention              0 251 0.6658
+ HighAttention              1 126 0.3342
+
+==============================================================================
+7. FEATURE-ROLE / LEAKAGE POLICY
+==============================================================================
+Forced classifier exclusions:
+  - AppID: Unique row identifier; no generalisable predictive signal.
+  - Name: Game title; not a causal or generalisable feature.
+  - Release_Date: Used only to define the study cohort and release year.
+  - Total_Reviews: Directly used to construct HighAttention; leakage.
+  - Estimated_Owners: Exactly 30 x Total_Reviews; target leakage and not independent sales.
+  - Review_Score_Pct: Measured after release; leakage for an attention classifier.
+  - 24h_Peak_Players: Measured after release and mostly zero; leakage.
+  - Steam_Deck_Status: All values are 'Unknown'; zero variance.
+  - Release_Year: Target is defined within year; excluded to avoid cohort shortcut.
+  - Attention_Threshold_66_7: Derived from Total_Reviews; leakage.
+  - HighAttention: Prediction target, never a model input.
+
+Candidate raw features for the next modelling step:
+       column     feature_role use_in_classifier
+Primary_Genre      Categorical               Yes
+     All_Tags Multi-label text      Derive later
+    Price_USD        Numerical               Yes
+ Discount_Pct        Numerical               Yes
+
+==============================================================================
+8. SAVE OUTPUTS
+==============================================================================
+Saved cleaned cohort: /Users/lindaiyu/Desktop/steam/data/processed/steam_analysis_cohort.csv
+Saved classifier source: /Users/lindaiyu/Desktop/steam/data/processed/steam_classifier_source.csv
+Saved cleaning log:   /Users/lindaiyu/Desktop/steam/outputs/tables/data_cleaning_log.csv
+Saved feature policy: /Users/lindaiyu/Desktop/steam/outputs/tables/feature_role_and_leakage_policy.csv
+Saved Markdown:       /Users/lindaiyu/Desktop/steam/outputs/reports/step1_data_prep_summary.md
+
+==============================================================================
+FINAL CHECK
+==============================================================================
+Rows: 377
+HighAttention: 126
+LowerAttention: 251
+HighAttention share: 33.4%
+All assertions passed.

@@ -1,0 +1,27 @@
+[PASS] raw shape is 1000x12: (1000, 12)
+[PASS] cohort has 377 rows: 377
+[PASS] cohort has 126 high attention: 126
+[PASS] cohort has 251 lower attention: 251
+[PASS] HighAttention has no missing values: 
+[PASS] HighAttention values are 0/1: [0, 1]
+[PASS] cohort years are 2024-2026: [2024, 2025, 2026]
+[PASS] cohort is paid only: 
+[PASS] cohort has positive review counts: 
+[PASS] cohort AppIDs are unique: 377 unique
+[PASS] cohort release dates not after cutoff: 2026-03-13
+[PASS] cohort tags complete: missing=0
+[PASS] cleaning ledger five transitions: 6
+[PASS] all cleaning checks pass: 
+[PASS] free audit has 37 records: 37
+[PASS] future audit has 5 records: 5
+[PASS] target table has 3 years: 3
+[PASS] per-year high counts total 126: 126
+[PASS] per-year lower counts total 251: 251
+[PASS] classifier source excludes all forced leakage/ID columns: ['Price_USD', 'Discount_Pct', 'Primary_Genre', 'All_Tags', 'HighAttention']
+[PASS] classifier source retains target: 
+[PASS] classifier source has 377 rows: 377
+[PASS] classifier source has no missing tags: missing=0
+[PASS] owner equality holds on cohort: 
+[PASS] saved HighAttention matches threshold recomputation: 
+cohort sha256: e4a382571cdd658c73fbb7998c7d8d8ae3445e86611ee526defdea7e4ac02ad2
+overall: ALL CHECKS PASSED

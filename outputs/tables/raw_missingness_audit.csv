@@ -1,0 +1,13 @@
+column,dtype,non_missing_n,missing_n,missing_pct,unique_values
+AppID,int64,1000,0,0.0,1000
+Name,str,1000,0,0.0,1000
+Release_Date,str,999,1,0.1,744
+Primary_Genre,str,1000,0,0.0,12
+All_Tags,str,986,14,1.4,958
+Price_USD,float64,1000,0,0.0,99
+Discount_Pct,int64,1000,0,0.0,32
+Review_Score_Pct,int64,1000,0,0.0,71
+Total_Reviews,int64,1000,0,0.0,892
+Steam_Deck_Status,str,1000,0,0.0,1
+Estimated_Owners,int64,1000,0,0.0,892
+24h_Peak_Players,int64,1000,0,0.0,617

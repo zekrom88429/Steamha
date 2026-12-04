@@ -1,0 +1,4 @@
+case_id,key_tags,encoded_top10_tags,tags_not_used_by_model
+A,Multiplayer; Co-op; Survival; Crafting; Open World; Base Building,Multiplayer; Open World,Co-op; Survival; Crafting; Base Building
+B,Singleplayer; Action; Adventure; Action RPG; Story Rich; Open World; RPG,Action; Singleplayer; Adventure; RPG; Open World,Action RPG; Story Rich
+C,Simulation; Management; Strategy; Singleplayer; Sandbox; Building; Casual,Singleplayer; Simulation,Management; Strategy; Sandbox; Building; Casual

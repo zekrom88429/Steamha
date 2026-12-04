@@ -1,0 +1,38 @@
+{
+  "project": "CDS3004 Steam Top-1000 analysis",
+  "snapshot_cutoff": "2026-03-31",
+  "target_definition": "HighAttention = 1 if Total_Reviews is strictly greater than the 66.7th percentile of Total_Reviews within the same Release_Year",
+  "target_quantile": 0.6666666666666666,
+  "analysis_rows": 377,
+  "class_counts": {
+    "HighAttention": 126,
+    "LowerAttention": 251
+  },
+  "forced_exclusions": [
+    "AppID",
+    "Name",
+    "Release_Date",
+    "Total_Reviews",
+    "Estimated_Owners",
+    "Review_Score_Pct",
+    "24h_Peak_Players",
+    "Steam_Deck_Status",
+    "Release_Year",
+    "Attention_Threshold_66_7",
+    "HighAttention"
+  ],
+  "candidate_raw_features": [
+    "Primary_Genre",
+    "All_Tags",
+    "Price_USD",
+    "Discount_Pct"
+  ],
+  "classifier_source_table_columns": [
+    "Price_USD",
+    "Discount_Pct",
+    "Primary_Genre",
+    "All_Tags",
+    "HighAttention"
+  ],
+  "random_seed_for_later_splits": 42
+}

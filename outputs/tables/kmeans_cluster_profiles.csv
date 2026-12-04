@@ -1,0 +1,5 @@
+cluster,cluster_name,n_games,high_attention_n,high_attention_share,delta_vs_baseline,median_price_usd,median_review_score_pct,dominant_genre,dominant_tags
+0,RPG / strategy / builder,99,21,0.21212121212121213,-0.1220962945100876,19.99,88.0,Adventure,"RPG, Strategy, Singleplayer, Fantasy, Base Building"
+1,Multiplayer co-op action,86,45,0.5232558139534884,0.18903830732218868,24.99,84.0,Action,"Multiplayer, Online Co-Op, Co-op, Action, Open World"
+2,Single-player action-adventure,116,43,0.3706896551724138,0.03647214854111408,24.99,86.0,Action,"Action, Adventure, Singleplayer, Action-Adventure, RPG"
+3,Simulation & casual management,76,17,0.2236842105263158,-0.11053329610498394,19.99,83.0,Simulation,"Simulation, Sandbox, Singleplayer, Management, Multiplayer"

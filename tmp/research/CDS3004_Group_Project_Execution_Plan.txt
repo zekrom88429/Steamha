@@ -1,0 +1,290 @@
+CDS3004 DATA MINING  |  EXECUTION GUIDE
+Step-by-Step Project Execution Plan
+From opening the data file to cleaning, modelling, figures, slides, GitHub evidence and AI-use documentation
+Target topic: Steam paid games, 2024–2026 snapshot
+Data scope: top-1000 snapshot, paid games with usable reviews
+Prepared: 24 November 2026
+Working folder: Grp Project_STEAM
+
+This plan is intentionally written at beginner level. Follow the commands and clicks in order. Do not delete the raw CSV. Do not type your own replacement code until the provided notebook or script reproduces the outputs.
+How to use this guide
+The guide is split into four kinds of work. First, environment setup and file organisation. Second, a reproducible analysis run. Third, interpretation of the outputs. Fourth, submission packaging and evidence. Complete one numbered step before moving to the next. At every checkpoint, the guide tells you what you should see.
+Final project structure
+
+Grp Project_STEAM/
+├── data/
+│   ├── raw/steam_games_2026.csv
+│   └── processed/steam_2024_2026_paid.csv
+├── notebooks/CDS3004_Group_Project.ipynb
+├── src/run_project.py
+├── outputs/
+│   ├── figures/
+│   ├── tables/
+│   └── models/
+├── reports/
+│   ├── CDS3004_Group_Project_Report_Draft.docx
+│   └── CDS3004_Group_Project_Execution_Plan.docx
+├── agent_logs/
+├── README.md
+└── requirements.txt
+
+Phase 1. Install and open the working environment
+Step 1. Open the project folder in Finder
+Click the Finder icon in the macOS Dock. It is the blue-and-white smiling face.
+Press Command + Shift + G. A “Go to Folder” box appears.
+Paste this path and press Return: /Users/lindaiyu/Desktop/Grp Project_STEAM
+You should see steam_games_2026.csv, the Word project outline, the two .webloc files, and the folders created for this project.
+Step 2. Open Terminal in the project folder
+Open Launchpad and search for Terminal, or press Command + Space, type Terminal, and press Return.
+In Terminal, type exactly: cd "/Users/lindaiyu/Desktop/Grp Project_STEAM"
+Press Return.
+Type: pwd
+Press Return. The output must be /Users/lindaiyu/Desktop/Grp Project_STEAM. If it is not, repeat the cd command.
+Command rule: paste one line, press Return, and wait for the prompt to come back before pasting the next line.
+Step 3. Confirm Python and package availability
+Paste the following command into Terminal and press Return. This checks the libraries used by the notebook.
+python3 -c "import pandas, numpy, matplotlib, seaborn, sklearn, scipy, mlxtend, openpyxl, joblib; print('All packages OK')"
+Expected output: All packages OK. If you see ModuleNotFoundError, run the following install command once. Do not repeat it if the packages already work.
+python3 -m pip install pandas numpy matplotlib seaborn scikit-learn scipy mlxtend openpyxl joblib jupyter
+The notebook was already executed successfully in this workspace. If a package version changes in the future, keep a record in requirements.txt and rerun the notebook.
+Step 4. Open Jupyter Notebook
+In Terminal, type: jupyter notebook
+Press Return. A browser page opens showing the folder list.
+Click the notebooks folder, then click CDS3004_Group_Project.ipynb.
+The notebook opens in a new browser tab. Do not use Word to open the .ipynb file.
+If the browser does not open automatically, copy the http://localhost:8888/... link from Terminal and paste it into Safari or Chrome.
+Phase 2. Understand the analytical skeleton before running it
+The project has one central outcome and three complementary analytical views. Do not mix them into one vague “prediction” section. The report should make this structure obvious in the first two minutes.
+Logic check: classification answers “can we separate?”, clustering answers “what groups exist?”, and Apriori answers “what content bundle looks natural?” The three answers must be connected in the discussion, not merely listed.
+Phase 3. Run the analysis notebook
+Step 5. Run the notebook from top to bottom
+In Jupyter, click the Kernel menu.
+Click Restart & Run All. This clears old results and runs the notebook in order.
+Wait until the browser tab stops showing a busy indicator. Do not click Run on individual cells unless you are debugging.
+Scroll through the notebook and confirm that every code cell has an output number and no red error box.
+Confirm that outputs/figures contains nine PNG files, outputs/tables contains sixteen CSV files, and outputs/models contains best_attention_model.joblib.
+If a cell fails, do not edit random lines. Read the final error line. The notebook was tested on Python 3.14 with scikit-learn 1.9 and mlxtend installed in this workspace. A different environment may require a version adjustment, but the analysis logic should remain unchanged.
+Step 6. Run the one-command reproduction script
+Return to Terminal. Paste this command and press Return.
+python3 src/run_project.py
+This script regenerates the processed data, tables, figures and saved model without opening Jupyter. Use it after any deliberate code change. Expected final lines include a selected model name and a saved model path. The script uses an Agg matplotlib backend so it works without opening plot windows.
+Step 7. Check what the cleaning actually did
+Open outputs/tables/table_02_cleaning_log.csv in Numbers, Excel, or VS Code. Read it as a sequence, not as a single “final row count”.
+Never say “we cleaned the data” without showing these row changes. The rubric explicitly rewards correct handling of missing and noisy data.
+Phase 4. Clean and audit the data for the report
+Step 8. Write the data audit narrative
+The report already contains a draft data section. Read it against the actual CSV. The following claims are the ones you must be able to defend.
+Seven games have missing tags. They are filled with an empty string and retained, rather than deleting the games.
+One release date is missing. That single row cannot be assigned to the 2024–2026 cohort and is removed.
+Steam_Deck_Status is constant (“Unknown”), so it has no analytical information and is removed.
+Estimated_Owners is exactly 30 × Total_Reviews for every usable record. It is not an independent ownership measure.
+Thirty-one of the 38 free-to-play records have zero reviews and zero estimated owners, while seven have a non-zero 24-hour player peak.
+Seventeen paid games have zero recorded reviews. They cannot have a meaningful review-based target and are excluded from modelling but retained in the audit.
+Five paid titles carry release dates after the stated March 2026 snapshot. All five have zero reviews and are excluded by the usable-review rule; disclose this provenance issue if asked.
+Step 9. Defend the target definition
+High_Attention is the upper third of total reviews within the same release year. This is more defensible than a global review cut because release year is strongly related to accumulated exposure. The threshold table reports the exact cut-off for each year. In the presentation, say “upper third within its release-year cohort”, not “top third of Steam”.
+Step 10. Explain the leakage controls in plain language
+Total_Reviews builds the target, so it cannot be a predictor.
+Estimated_Owners is a direct multiple of Total_Reviews, so it cannot be a predictor.
+Review_Score_Pct is measured after release and is excluded from the classifier.
+24h_Peak_Players is measured after release and is not used for a pre-launch concept prediction.
+Release_Year is not a classifier input because the target is already defined within year.
+StandardScaler and OneHotEncoder are fitted inside the Pipeline, inside each cross-validation fold.
+The 12 tag indicators and the genre grouping are learned from the training set, not from the full data.
+If an examiner asks “why not use owners?”, the correct answer is: “Because it is exactly reviews × 30 in this dataset, so it would leak the target and would not add independent information.”
+Phase 5. Produce and interpret the figures
+Step 11. Know which figure belongs in which slide
+Step 12. Check figure quality before exporting
+Open each figure by double-clicking it in Finder.
+Check that the title is a statement, not a file name.
+Check that every axis has a label and a unit where relevant.
+Check that legends do not cover data points.
+Check that a reader can understand the main point without reading the notebook.
+If a figure is too dense, use the existing version in the report rather than shrinking text inside PowerPoint.
+Phase 6. Write the analysis sections
+Step 13. Interpret clustering without overclaiming
+The silhouette scores are approximately 0.11, which is modest. Say that the clusters are “exploratory content personas”, not natural market segments. Compare the clusters by high-attention share, median price, median review score and top tags. Do not say that a cluster causes higher attention.
+Step 14. Interpret classification without hiding the weak result
+The SVM has the highest cross-validated ROC-AUC (0.720) and the highest held-out ROC-AUC (0.700). Its test accuracy is 0.579, below the majority baseline of 0.658. The reason is that the chosen threshold favours recall: it finds 18 of 26 high-attention games but also flags 24 lower-attention games. This is a legitimate decision trade-off, not a victory claim. Explain the difference between ranking performance (AUC) and thresholded classification accuracy.
+Step 15. Interpret association rules without calling them recommendations
+FPS → Shooter and Roguelite → Roguelike are near-synonyms. They have high lift because the tag vocabulary is redundant, not because they reveal a surprising market law. Use cross-category rules such as Crafting → Base Building, City Builder → Strategy, Survival → Open World and Online Co-Op → Multiplayer to discuss audience expectations and store-page bundles.
+Phase 7. Build the presentation
+The presentation rubric rewards logical flow, relevance, effective visual tools, pace and delivery. Use approximately 10–12 minutes unless the instructor gives a different limit. The deck should follow the same three-view logic as the report.
+Step 16. Build the deck in PowerPoint or Google Slides
+Open PowerPoint from Launchpad or the Dock.
+Click Blank Presentation.
+Use a 16:9 widescreen layout. In PowerPoint, click Design, then Slide Size, then Widescreen.
+Create one slide per row in the table above. Do not paste the whole report into slides.
+For each chart, use Insert, Pictures, This Device, then choose the PNG from outputs/figures.
+Make the chart occupy at least half the slide. Put the single-sentence takeaway in the slide title.
+Use one accent colour for findings and grey for supporting text. Do not use more than three main colours.
+Put speaker notes in the Notes pane, not on the visible slide.
+Step 17. Rehearse the argument, not the script
+Each speaker should be able to answer three questions: what was the input, what did the method do, and what can we legitimately conclude? Practise the transition from clustering to classification to association rules. The transitions are what make the project feel designed rather than assembled.
+Phase 8. GitHub and project evidence
+Step 18. Understand what GitHub is for in this project
+GitHub is a public or private online home for a project folder. Git records snapshots called commits. GitHub stores those commits online so group members can see the history and so you can show evidence of work. You do not need GitHub to run the analysis, but it makes collaboration and traceability much stronger.
+Step 19. Install GitHub Desktop using the graphical interface
+Open Safari or Chrome and go to https://desktop.github.com/
+Click Download for macOS.
+Open the downloaded .dmg file and drag GitHub Desktop into Applications.
+Open GitHub Desktop from Applications. Sign in with your GitHub account, or create one if needed.
+Choose File, then Add Local Repository.
+Click Choose and select /Users/lindaiyu/Desktop/Grp Project_STEAM.
+If GitHub Desktop says the folder is not a Git repository, click “create a repository” when prompted.
+If the course requires the command line, use the bundled Git executable path printed in the environment notes. For a beginner, GitHub Desktop is safer because it shows changed files before committing.
+Step 20. Make the first commit
+In GitHub Desktop, click the Changes tab on the left.
+Review the list. Keep the raw CSV if the course permits data sharing; otherwise keep it local and add it to .gitignore.
+Do not commit the huge notebook outputs unless the instructor requires executed notebooks. This project does require the executed notebook as evidence, so keep one executed copy and avoid duplicating it.
+In the Summary box at the bottom left, type: Initial reproducible analysis and project skeleton
+Click Commit to main.
+Click Publish repository in the top bar.
+Choose a private repository if the course does not require a public link. Name it CDS3004-Steam-Project.
+Step 21. Commit after each meaningful checkpoint
+Do not make one giant “final project” commit at the end. Small commits show how the work developed and make it much easier to recover a previous version if a change breaks the notebook.
+Step 22. Create a repository README
+The repository should contain a README.md with the project title, research questions, data source, how to run the notebook, a short summary of findings, and a note that the results are descriptive rather than causal. The final report should not be the only explanation of how to reproduce the work.
+Step 23. Do not upload secrets or private data
+Never place passwords, API keys, student numbers or private messages in the repository.
+The Kaggle dataset is public, but check whether the course permits redistributing the CSV.
+If the repository is public, use the dataset’s CC BY-NC-SA 4.0 licence information and cite the source.
+Remove personal paths from screenshots if you include them in the appendix.
+Phase 9. Agent and AI-use evidence
+Step 24. Keep a simple agent log
+An “agent log” is a dated record of what the AI assistant helped with, what it produced, and what the human checked. It is not a secret transcript and it is not a substitute for your own explanation. It is evidence of process and transparency.
+Step 25. Use this log format
+Date | Tool or agent | Task requested | Files or outputs produced | Human verification | Decision
+2026-11-24 | Codex | Audit dataset and design project | notebook draft, figures, tables | Re-ran notebook; checked row counts | Kept target definition
+2026-11-24 | Codex | Draft report structure | report draft | Rewrote conclusions in group voice | Pending
+2026-11-24 | Codex | Produce execution plan | this guide | Read and confirmed commands | Approved
+Step 26. Create the log files
+In Terminal, run these commands one at a time from the project folder. They create a folder and two text files. Edit the text files in TextEdit or VS Code after they are created.
+mkdir -p agent_logs
+printf "date,tool,task,output,human_check,decision\n" > agent_logs/agent_log.csv
+printf "# Human verification notes\n\n- Verified cleaning log row counts.\n- Verified model metrics against notebook.\n- Rewrote report conclusions in group voice.\n" > agent_logs/human_verification.md
+Do not claim that an AI output was independently verified unless a human actually checked it. The safest wording is “draft generated with AI assistance; checked against executed notebook” rather than “AI validated the result”.
+Step 27. Write the AI-use disclosure
+Use a short disclosure in the appendix or course-required form. A defensible version is: “AI assistance was used for planning, code generation, debugging, execution checks and drafting. The group reviewed the data, verified the reported outputs against the executed notebook, rewrote the interpretation in its own words, and retains the prompts and verification notes in the project folder.” Check the instructor’s latest policy before submission.
+Phase 10. Quality control and submission
+Step 28. Run the final numerical checks
+Open outputs/tables/table_02_cleaning_log.csv and confirm 1,000 → 999 → 432 → 394 → 377.
+Open table_03_cohort_thresholds.csv and confirm 37, 61 and 29 high-attention games by year.
+Open table_10_test_metrics.csv and confirm the SVM test AUC is 0.700.
+Open table_16_new_case_predictions.csv and confirm the three scenario probabilities.
+Open fig_07_confusion_matrices.png and confirm the SVM matrix reports 26 lower-actual and 8 high-actual predictions.
+Step 29. Check the written report
+Replace every group-member placeholder on the cover.
+Check the course code, term, instructor and submission date.
+Read the executive summary aloud. It must state the scope and the main limitation.
+Make sure every table and figure is mentioned in the text.
+Make sure “correlation” and “association” are not written as “cause”.
+Check that the reference list includes the dataset, the course syllabus, scikit-learn and mlxtend.
+Check that page numbers and headings are consistent.
+Step 30. Check the presentation
+Time a full run-through with a stopwatch.
+Every slide should have one purpose and one takeaway title.
+Do not read bullet points from the screen.
+Use the figures to answer questions, not to decorate.
+Prepare a one-slide backup appendix for the data-quality issue and the threshold choice.
+Decide who answers which likely question: data bias, leakage, model choice, weak accuracy, cluster validity.
+Phase 11. Recommended weekly schedule
+Phase 12. High-score checklist mapped to the rubric
+Phase 13. What to change if you want a slightly different project
+The current design is already a complete course-level project. If your group wants a small adjustment, change only one thing at a time and rerun the notebook.
+Alternative A: use “above median review score” as a quality outcome. This would answer a different question and would not use the same review-volume target.
+Alternative B: compare free and paid games explicitly. This would require a separate data-quality design because many free records have zero reviews.
+Alternative C: add a second dataset with launch prices or marketing spend. This would be stronger but is outside the supplied top-1000 snapshot.
+Do not add deep learning, SHAP, survival analysis or causal inference merely to look advanced. The rubric rewards correct execution, appropriate method choice, transparent evaluation and insightful interpretation. Advanced methods used without understanding are a downgrade.
+Final submission checklist
+Executed notebook opens and runs without an error.
+Report has no unresolved placeholders except group names, which you fill in.
+All figures are embedded at readable size and are referenced in the text.
+All table numbers match the latest notebook run.
+The deck fits the time limit and has one clear takeaway per slide.
+The GitHub repository contains a README, requirements, code, report and evidence.
+The agent log and AI-use disclosure are present and honest.
+The group has explained every method in its own words.
+If you can explain the target, the leakage controls, the model trade-off and the limitations without reading, you are ready to present.
+
+=== TABLE 0 7x4 ===
+Section | Question | Method | Output
+Scope | Which games belong in the analysis? | Date parsing and filtering | Cleaning log
+Target | Which paid games have high attention? | Upper third of reviews within each release year | Cohort thresholds
+View 1 | Can positioning signals rank high-attention games? | Decision Tree, KNN, SVM | Metrics, ROC, confusion matrix
+View 2 | What positioning groups exist? | K-Means, Ward, PCA | Cluster profiles and PCA plot
+View 3 | Which tags co-occur? | Apriori association rules | Support, confidence, lift chart
+Delivery | What should a team do with a new concept? | Predict three new examples | Scenario decision table
+
+=== TABLE 1 6x3 ===
+Step | Rows remaining | What it means
+Raw file | 1,000 | The downloaded snapshot
+Valid release date | 999 | One missing date cannot be assigned to a cohort
+2024–2026 filter | 432 | Main analytical era
+Paid-game sample | 394 | Free-to-play games audited separately
+Non-zero review sample | 377 | Final paid modelling sample
+
+=== TABLE 2 10x3 ===
+File | Use in the report | What to say in one sentence
+fig_01_target_definition.png | Target construction | The upper-third class is balanced within each release year.
+fig_02_price_transformation.png | Feature transformation | Price is right-skewed, so log price is used for distance-based methods.
+fig_03_attention_by_price_and_genre.png | EDA | Observed attention rises with price band, but this is not causal.
+fig_04_cluster_selection.png | Method choice | Silhouette is flat, so k=4 is chosen for interpretability and stability.
+fig_05_cluster_pca.png | Cluster result | Four content-positioning personas occupy overlapping regions.
+fig_06_model_evaluation.png | Model comparison | SVM has the best AUC, but accuracy is below the majority baseline.
+fig_07_confusion_matrices.png | Error analysis | The chosen threshold trades precision for recall.
+fig_08_decision_tree_importance.png | Interpretability | Discount and multiplayer tags are the strongest readable splits.
+fig_09_association_rules.png | Association rules | Semantic twin tags dominate lift; cross-category bundles are more useful.
+
+=== TABLE 3 16x3 ===
+Slide | Purpose | Main visual
+1 | Title and one-sentence research question | None
+2 | Why this question matters and what is new | Three-view roadmap diagram
+3 | Dataset and scope | Cleaning log table
+4 | Target definition | fig_01
+5 | Feature engineering and leakage controls | Simple pipeline diagram
+6 | EDA: price and genre | fig_02 + fig_03
+7 | Clustering method and selection | fig_04
+8 | Cluster personas | fig_05 + cluster table
+9 | Classification design | Small pipeline diagram
+10 | Model comparison | fig_06
+11 | Error analysis | fig_07
+12 | Association rules | fig_09
+13 | New concept decisions | Scenario table
+14 | Limitations and ethics | Three short bullets
+15 | Conclusion and next steps | One takeaway
+
+=== TABLE 4 8x2 ===
+Checkpoint | Suggested commit message
+Raw data and folder structure | Add raw data and project structure
+Cleaning and EDA outputs | Add cleaning audit and exploratory figures
+Clustering complete | Add clustering diagnostics and segment profiles
+Classification complete | Add model comparison and error analysis
+Association rules complete | Add Apriori sensitivity and rule outputs
+Report draft | Add report draft and references
+Final presentation | Add final slides and speaker notes
+
+=== TABLE 5 8x3 ===
+Day | Work | Evidence
+Day 1 | Read the report and run the notebook once | Successful run; no errors
+Day 2 | Check cleaning and EDA against the raw file | Annotated cleaning log
+Day 3 | Rewrite clustering and classification interpretation | Group-authored paragraphs
+Day 4 | Rebuild slides from the figure set | Draft deck
+Day 5 | Rehearse and collect questions | Speaker notes and timing
+Day 6 | Final numeric and formatting checks | Final report and deck
+Day 7 | Submit and archive the repository | GitHub commit and submission receipt
+
+=== TABLE 6 13x3 ===
+Rubric criterion | What the project already shows | What your group must still do
+Problem definition | Scope, constraints, alternatives | Explain why the three-view design is better than one model
+Data collection and loading | Raw file, data dictionary, cleaning log | Verify the source and licences
+Missing and noisy data | Seven missing tags, one missing date, zero-review audit | Explain each decision aloud
+Feature selection | Removed IDs, constant field, leaky outcomes | Justify each exclusion
+Feature transformation | Log price, binary tags, genre grouping | Do not add transformations you cannot explain
+Visualisation | Nine figures with titles, labels and captions | Check readability and cite each one
+Multiple techniques | Clustering, classification, association rules | Connect the three results
+Model learning | Pipelines, tuning, fixed random seed | Show you understand the settings
+Evaluation | Stratified CV, hold-out, AUC, confusion matrix | Explain why accuracy is not enough
+Interpretation | Cautious evidence-based findings | Rewrite in your own words
+New examples | Three scenarios with probability, decision, segment | Defend each recommendation
+Limitations and ethics | Selection bias, proxy target, licence, AI disclosure | Add any course-specific policy

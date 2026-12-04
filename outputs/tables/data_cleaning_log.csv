@@ -1,0 +1,7 @@
+step,rows_before,rows_after,removed,reason,expected_rows_after,check
+0. Raw CSV,1000,1000,0,Loaded raw snapshot without modification,1000,PASS
+1. Usable release date,1000,998,2,Remove 1 missing date and 1 ambiguous non-ISO date,998,PASS
+2. Release year 2024-2026,998,431,567,"Keep games released in 2024, 2025, or 2026",431,PASS
+3. Released by 2026-03-31,431,426,5,Remove future-dated / pre-order records after the snapshot cutoff,426,PASS
+4. Paid games,426,389,37,Keep paid games only; free-to-play games are audited separately,389,PASS
+5. Valid review volume,389,377,12,Remove paid games with no usable review count,377,PASS

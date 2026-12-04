@@ -1,0 +1,4 @@
+release_year,n_games,threshold_66_7,HighAttention_n,LowerAttention_n,HighAttention_share,min_reviews_in_HighAttention,max_reviews_in_LowerAttention
+2024,110,26503.67,37,73,0.3364,27610,24291
+2025,181,15399.0,60,121,0.3315,15590,15399
+2026,86,2741.67,29,57,0.3372,2759,2707
